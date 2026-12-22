@@ -6,361 +6,207 @@
 <meta name="theme-color" content="#f944b7">
 <title>Maria Antônia • XV Anos</title>
 <meta property="og:title" content="Maria Antônia • XV Anos">
-<meta property="og:description" content="Você recebeu um convite especial. Deslize para abrir.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta property="og:description" content="Você recebeu um convite especial. Toque para abrir.">
 <style>
-:root{--bg:#f944b7;--caixa:#FFF0F8;--texto:#70144E;--dest:#70144E;--idade:#70144E;--btnf:#FFFFFF;--btnt:#70144E;--veu:.45;--po:.5;
-  --fn:'Alex Brush','Brush Script MT',cursive;--ft:'EB Garamond',Georgia,serif;--fx:'Jost',system-ui,sans-serif;--fd:'EB Garamond',Georgia,serif;--fm:'Cinzel',Georgia,serif}
+:root{--bg:#f944b7;--caixa:#FFF0F8;--texto:#fff;--dest:#fff;--idade:#fff;--btnf:#fff;--btnt:#70144E;--veu:.55;--po:.5;--vinho:#70144E}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--texto);font-family:var(--fx);font-weight:400;-webkit-font-smoothing:antialiased}
+html,body{height:100%;background:var(--bg);color:var(--texto);font-family:var(--fx),sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer;color:inherit}
-:focus-visible{outline:2px solid var(--dest);outline-offset:3px}
 [hidden]{display:none!important}
 #deck{position:fixed;inset:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-#trilho{display:flex;height:100%;transition:transform .9s cubic-bezier(.65,0,.35,1);will-change:transform}
-.pg{flex:0 0 100%;height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:76px 28px 72px;overflow:hidden}
+#trilho{display:flex;height:100%;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.pg{flex:0 0 100%;height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:76px 28px 72px;overflow:hidden;text-shadow:0 1px 8px rgba(40,0,28,.8)}
 .bg{position:absolute;inset:0;background:linear-gradient(160deg,#ffb3e0,var(--bg) 70%) center/cover}
 .bg video{width:100%;height:100%;object-fit:cover;display:block}
-/* véu rosa suave sobre as fotos (a força vem de CORES.VEU) */
-.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,232,245,calc(var(--veu)*.6)),rgba(255,205,235,var(--veu)))}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(70,8,48,calc(var(--veu)*.8)),rgba(70,8,48,var(--veu)))}
 #p-capa{justify-content:flex-end}
-#p-capa .bg::after{background:linear-gradient(180deg,rgba(255,205,235,0) 35%,rgba(255,205,235,calc(var(--veu)*1.6)) 100%)}
 .pg>*:not(.bg){position:relative;z-index:1}
-.pg h1,.pg h2,.pg p{text-shadow:0 0 12px rgba(255,255,255,.65)}
-
-.in{opacity:0;transform:translateY(18px);filter:blur(4px);transition:opacity 1.2s ease var(--d,0s),transform 1.2s ease var(--d,0s),filter 1.2s ease var(--d,0s)}
-.pg.on .in{opacity:1;transform:none;filter:none}
-
-.kicker{font-family:var(--ft);font-style:italic;font-size:1.35rem;line-height:1.4}
-.nomes{font-family:var(--fn);font-weight:400;font-size:clamp(3.4rem,17vw,6.6rem);line-height:1.08;color:var(--dest)}
-h2{font-family:var(--ft);font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.15}
-.rot{font-size:.95rem;color:var(--dest);letter-spacing:.02em;font-weight:500}
-.grande{font-family:var(--ft);font-size:clamp(1.6rem,6vw,2.3rem)}
-.convite{font-family:var(--fm);font-size:clamp(1.4rem,5.4vw,1.85rem);line-height:1.4;letter-spacing:.02em}
-.data{font-family:var(--fd);font-size:clamp(1.5rem,5.6vw,2.1rem);letter-spacing:.02em;font-variant-numeric:lining-nums}
-.idade{font-family:var(--fm);font-size:clamp(2.2rem,10vw,3.4rem);color:var(--idade);letter-spacing:.08em;line-height:1;text-transform:uppercase;font-weight:500}
+.in{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease var(--d,0s),transform 1.2s ease var(--d,0s)}
+.pg.on .in{opacity:1;transform:none}
+.kicker{font-family:var(--ft),serif;font-style:italic;font-size:1.35rem;line-height:1.4}
+.nomes{font-family:var(--fn),cursive;font-weight:400;font-size:clamp(3.4rem,17vw,6.6rem);line-height:1.08;color:var(--dest)}
+h2{font-family:var(--ft),serif;font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.15}
+.rot{font-size:.95rem;font-weight:500;color:var(--dest)}
+.grande{font-family:var(--ft),serif;font-size:clamp(1.6rem,6vw,2.3rem)}
+.data{font-family:var(--fd),serif;font-size:clamp(1.5rem,5.6vw,2.1rem)}
+.idade{font-family:var(--fm),serif;font-size:clamp(2.2rem,10vw,3.4rem);color:var(--idade);letter-spacing:.08em;line-height:1;text-transform:uppercase}
 .fio{width:56px;height:1px;background:var(--dest)}
-.pais{display:flex;gap:36px;justify-content:center;flex-wrap:wrap}
-.pais div{font-family:var(--ft);font-size:1.2rem;line-height:1.5}
-.aviso{max-width:340px;font-size:.92rem}
 .cont{display:flex;gap:10px;justify-content:center}
-.cont div{min-width:70px;padding:12px 6px;border:1px solid rgba(112,20,78,.6);border-radius:18px;background:rgba(255,255,255,.4)}
-.cont b{display:block;font-family:var(--fd);font-size:1.8rem;font-weight:500;line-height:1.2;font-variant-numeric:lining-nums}
+.cont div{min-width:70px;padding:12px 6px;border:1px solid #fff;border-radius:18px;background:rgba(70,8,48,.45)}
+.cont b{display:block;font-family:var(--fd),serif;font-size:1.8rem;font-weight:500}
 .cont span{font-size:.8rem}
-
-/* MOODBOARD — fotos soltas, levemente inclinadas e sobrepostas; toque para ampliar */
 .mood{position:relative;width:min(100%,420px,calc(62vh*4/5));aspect-ratio:4/5}
-.mf{position:absolute;padding:4px 4px 14px;border:0;background:#fff;box-shadow:0 8px 18px rgba(112,20,78,.35);transform:rotate(var(--r,0deg));transition:transform .25s,box-shadow .25s}
-.mf img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.mf::before{content:"";position:absolute;top:-8px;left:50%;width:44px;height:15px;margin-left:-22px;background:rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(112,20,78,.2);transform:rotate(-3deg)}
-.mf:nth-child(even)::before{transform:rotate(3deg)}
-.mf:hover,.mf:active{transform:rotate(0deg) scale(1.05);z-index:9;box-shadow:0 14px 28px rgba(112,20,78,.45)}
+.mf{position:absolute;padding:4px 4px 14px;border:0;background:#fff;box-shadow:0 8px 18px rgba(0,0,0,.35);transform:rotate(var(--r));transition:transform .25s}
+.mf img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.mf:hover,.mf:active{transform:scale(1.05);z-index:9}
 .m1{left:2%;top:2%;width:46%;height:36%;--r:-3deg}
 .m2{left:52%;top:0;width:44%;height:28%;--r:2.5deg;z-index:2}
 .m3{left:50%;top:27%;width:46%;height:38%;--r:-2deg;z-index:3}
 .m4{left:4%;top:36%;width:42%;height:33%;--r:2deg;z-index:2}
 .m5{left:8%;top:69%;width:40%;height:29%;--r:-2.5deg}
 .m6{left:52%;top:66%;width:42%;height:32%;--r:3deg;z-index:2}
-.mood-dica{font-size:.8rem;letter-spacing:.08em}
-
 #lb{position:fixed;inset:0;z-index:60;background:rgba(60,8,42,.93);display:none;align-items:center;justify-content:center;padding:56px 12px}
 #lb.on{display:flex}
-#lbImg{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;user-select:none;-webkit-user-select:none}
-#lb button{position:absolute;color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:50%;width:44px;height:44px;font-size:1.9rem;line-height:1;display:grid;place-items:center}
-#lbX{top:calc(10px + env(safe-area-inset-top,0px));right:12px}
-#lbP{left:8px;top:50%;margin-top:-22px}
-#lbN{right:8px;top:50%;margin-top:-22px}
-#lbC{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;color:#fff;font-size:.85rem;letter-spacing:.2em;pointer-events:none}
-
-.btn{display:inline-block;text-decoration:none;border:0;border-radius:980px;padding:13px 30px;font-weight:500;font-size:.98rem;color:var(--btnt);background:rgba(255,255,255,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  transition:background .2s;animation:respira 3.6s ease-in-out 1.8s infinite}
-.btn.in{transition:opacity 1.2s ease var(--d,0s),transform 1.2s ease var(--d,0s),filter 1.2s ease var(--d,0s),background .2s}
-.btn:hover{background:rgba(255,255,255,.8);animation-play-state:paused}
-.btn.ouro{background:var(--btnf)}
-.btn.ouro:hover{background:#FFE6F5}
-@keyframes respira{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{transform:scale(1.05);box-shadow:0 0 18px 2px rgba(255,255,255,.7)}}
-
-#dots{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:10px;z-index:20}
-#dots i{width:6px;height:6px;border-radius:50%;background:rgba(112,20,78,.3);transition:.3s}
-#dots i.on{background:var(--dest);transform:scale(1.5)}
-#musicBtn{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:30;width:42px;height:42px;border-radius:50%;border:1px solid var(--texto);background:rgba(255,255,255,.6);color:var(--texto);display:none;place-items:center;font-size:1.1rem}
-#musicBtn.ativo{display:grid}
+#lbImg{max-width:100%;max-height:100%;object-fit:contain}
+#lb button{position:absolute;color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:50%;width:44px;height:44px;font-size:1.9rem;top:50%}
+#lb #lbX{top:12px;right:12px}
+#lbP{left:8px}
+#lbN{right:8px}
+.btn{display:inline-block;text-decoration:none;text-shadow:none;border:0;border-radius:980px;padding:13px 30px;font-weight:500;color:var(--btnt);background:var(--btnf);animation:respira 3.6s ease-in-out 1.8s infinite}
+@keyframes respira{50%{transform:scale(1.05);box-shadow:0 0 18px 2px rgba(255,255,255,.7)}}
+#dots{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px;z-index:20}
+#dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}
+#dots i.on{background:#fff;transform:scale(1.5)}
+#musicBtn{position:fixed;top:14px;right:14px;z-index:46;width:42px;height:42px;border-radius:50%;border:1px solid #fff;background:rgba(70,8,48,.45);color:#fff;display:none}
 #musicBtn.tocando{animation:giro 6s linear infinite}
 @keyframes giro{to{transform:rotate(360deg)}}
-
-#modal{position:fixed;inset:0;z-index:50;background:rgba(112,20,78,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+#modal{position:fixed;inset:0;z-index:50;background:rgba(112,20,78,.55);display:none;align-items:center;justify-content:center;padding:20px}
 #modal.on{display:flex}
-.caixa{width:min(380px,100%);max-height:92svh;overflow:auto;background:var(--caixa);color:var(--texto);border:1px solid rgba(112,20,78,.35);border-radius:28px;padding:32px 24px;text-align:center;display:grid;gap:14px}
-#modal.on .caixa{animation:pop .5s cubic-bezier(.2,.9,.3,1.15)}
-@keyframes pop{from{opacity:0;transform:scale(.9) translateY(14px)}}
+.caixa{--texto:#70144E;--dest:#70144E;color:var(--texto);width:min(380px,100%);max-height:92vh;overflow:auto;background:var(--caixa);border-radius:28px;padding:32px 24px;text-align:center;display:grid;gap:14px}
 .caixa label{display:grid;gap:6px;text-align:left;font-size:.9rem}
-.caixa input{font:inherit;padding:13px 16px;border-radius:14px;border:1px solid rgba(112,20,78,.35);background:#fff;color:var(--texto)}
-.caixa .btn{width:100%;background:rgba(112,20,78,.1)}
-.caixa .btn.ouro{background:var(--dest);color:#fff}
-.caixa p{font-size:.95rem;line-height:1.5}
-
-#canto{position:fixed;right:0;bottom:0;z-index:25;width:92px;height:92px;border:0;background:none;transform-origin:100% 100%;filter:drop-shadow(-2px -2px 5px rgba(0,0,0,.3));animation:dobra 6s ease-in-out infinite}
-@keyframes dobra{0%,72%,100%{transform:scale(1)}80%{transform:scale(1.25)}88%{transform:scale(1.04)}95%{transform:scale(1.16)}}
-#canto::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#9A1870,#C0238F);clip-path:polygon(100% 0,100% 100%,0 100%)}
-#canto::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#FFF6F7,#F1D3DA);clip-path:polygon(0 0,100% 0,0 100%)}
-#canto span{position:absolute;z-index:1;left:32%;top:32%;transform:translate(-50%,-50%) rotate(-45deg);white-space:nowrap;font-family:var(--ft);font-style:italic;font-size:.68rem;color:#70144E}
-
-/* monograma: a imagem vira uma "máscara" pintada com a cor de destaque */
-.mono{display:block;margin:0 auto;width:min(var(--mw,340px),92vw);background:var(--dest);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.mono img{display:block;width:100%;height:auto;max-height:46vh;visibility:hidden}
-.mono.orig{background:none;-webkit-mask:none;mask:none}.mono.orig img{visibility:visible;object-fit:contain}
-
-#folha{position:fixed;inset:0;z-index:40;perspective:1800px;pointer-events:none;display:none;overflow:hidden}
-#folha .f{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;animation:vira 1.1s cubic-bezier(.6,0,.3,1) forwards}
-#folha .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-#folha .verso{transform:rotateY(180deg);background:linear-gradient(90deg,#F1D3DA,#FFF6F7)}
-#folha .pg{width:100%;height:100%;flex:none}
-#folha .sombra{position:absolute;inset:0;z-index:5;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.4));opacity:0;animation:somb 1.1s forwards}
-@keyframes vira{to{transform:rotateY(-180deg)}}
-@keyframes somb{to{opacity:1}}
-
-/* pétalas translúcidas */
-#petalas{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.petala{position:absolute;top:0;opacity:var(--po);animation:cai 10s linear infinite;animation-play-state:paused}
-.pg.on .petala{animation-play-state:running}
-@keyframes cai{0%{transform:translate3d(0,-12vh,0) rotate(0)}50%{transform:translate3d(var(--s),50vh,0) rotate(200deg)}100%{transform:translate3d(0,112vh,0) rotate(400deg)}}
+.caixa input{font:inherit;padding:13px 16px;border-radius:14px;border:1px solid rgba(112,20,78,.35)}
+.caixa .btn{background:rgba(112,20,78,.1)}
+.caixa .btn.ouro{background:var(--vinho);color:#fff}
+#canto{position:fixed;right:0;bottom:0;z-index:25;width:92px;height:92px;border:0;background:linear-gradient(135deg,transparent 50%,#9A1870 50%)}
+#canto::after{content:"";position:absolute;inset:0;background:#FFF6F7;clip-path:polygon(0 0,100% 0,0 100%)}
+#canto span{position:absolute;z-index:1;left:32%;top:32%;transform:translate(-50%,-50%) rotate(-45deg);white-space:nowrap;font-style:italic;font-size:.68rem;color:#70144E}
+.mono{margin:0 auto;width:min(var(--mw),92vw);background:var(--dest);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.mono img{display:block;width:100%;max-height:46vh;visibility:hidden}
+.mono.orig{background:none;-webkit-mask:none;mask:none}
+.mono.orig img{visibility:visible;object-fit:contain}
+.petala{position:absolute;top:0;background:linear-gradient(135deg,#fff,#ff9fd4);border-radius:80% 0;opacity:var(--po);pointer-events:none;animation:cai 10s linear infinite}
+@keyframes cai{from{transform:translateY(-12vh) rotate(0)}to{transform:translateY(112vh) rotate(400deg)}}
+/* capa do convite */
+#capa{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;text-align:center;color:#fff;padding:48px 24px;background:#70144E center/cover;text-shadow:0 1px 10px rgba(40,0,28,.8);transition:transform .9s,visibility .9s}
+#capa::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(60,8,42,.15) 30%,rgba(60,8,42,.85))}
+#capa::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.75);border-radius:180px 180px 14px 14px;pointer-events:none}
+#capa>*{position:relative;z-index:1}
+#capa .nomes{width:100%}
+#capa.aberta{transform:translateY(-100%);visibility:hidden}
+#capa button{background:none;color:#fff;border:1px solid #fff;border-radius:980px;padding:13px 34px;z-index:2}
 </style>
 </head>
 <body>
+<div id="capa"></div>
 <main id="deck"><div id="trilho"></div></main>
 <button id="canto" aria-label="Próxima página"><span>Próxima página</span></button>
-<div id="folha" aria-hidden="true"></div>
-<nav id="dots" aria-hidden="true"></nav>
-<button id="musicBtn" aria-label="Ligar ou desligar a música">♫</button>
-<div id="modal" role="dialog" aria-modal="true"><div class="caixa" id="caixa"></div></div>
-<div id="lb" role="dialog" aria-modal="true"><span id="lbC"></span><button id="lbX" type="button" aria-label="Fechar">×</button><button id="lbP" type="button" aria-label="Anterior">‹</button><img id="lbImg" alt=""><button id="lbN" type="button" aria-label="Próxima">›</button></div>
+<nav id="dots"></nav>
+<button id="musicBtn" aria-label="Música">♫</button>
+<div id="modal"><div class="caixa" id="caixa"></div></div>
+<div id="lb"><button id="lbX">×</button><button id="lbP">‹</button><img id="lbImg" alt=""><button id="lbN">›</button></div>
 <audio id="audio" loop preload="none"></audio>
-
 <script>
-/* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  CONFIGURAÇÕES — SÓ MEXA AQUI, ENTRE ASPAS "…"                      ║
-   ║  • "" (vazio) = esconder / não usar                                  ║
-   ║  • Foto ou vídeo: nome do arquivo (ex.: "foto1186.jpg") ou link      ║
-   ║    inteiro. Se estiver numa pasta: "fotos/foto1208.jpeg"             ║
-   ║  • Cores no formato "#RRGGBB"                                        ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+/* ══════ CONFIGURAÇÕES — SÓ MEXA AQUI ("" = não usar) ══════ */
 const CONFIG = {
+  NOME: "MARIA ANTÔNIA",
+  NOME_COMPLETO: "Maria Antônia Scipião Leandro",
+  IDADE_TEXTO: "XV Anos",
+  IDADE: "15",
+  DATA_HORA: "2027-01-30T19:00:00-03:00",
+  LOCAL_NOME: "Carnaubeiras Garden",
+  LOCAL_ENDERECO: "Pedro Ribeiro / Sítio Buia (Zona Rural), Russas - CE, CEP 62900-000",
+  LINK_MAPS: "",
+  AVISO_CHEGADA: "",
 
-  /* ───────────── 1. DEBUTANTE ───────────── */
-  NOME:          "MARIA ANTÔNIA",                  // nome que aparece na capa e nas mensagens
-  NOME_COMPLETO: "",  // aparece pequeno abaixo do nome ("" para esconder)
-  IDADE_TEXTO:   "XV Anos",                        // texto grande da capa: "XV Anos" ou "15 Anos"
-  IDADE:         "",                             // número (usado no título da aba do navegador)
-
-  /* ───────────── 2. FESTA ───────────── */
-  DATA_HORA:       "2027-01-30T19:00:00-03:00",    // ano-mês-diaTHH:MM:SS
-  LOCAL_NOME:      "Carnaubeiras Garden",
-  LOCAL_ENDERECO:  "Pedro Ribeiro / Sítio Buia (Zona Rural), Russas - CE, CEP 62900-000",
-  LINK_MAPS:       "",                             // link do Google Maps ("" = gera pela busca do endereço)
-  AVISO_CHEGADA:   "",                             // ex.: "Chegue 30 minutos antes"
-
-  /* ───────────── 3. FOTOS E VÍDEOS ───────────── */
   FOTOS: {
-    CAPA_FOTO:      "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/fotos/Criar_convite_digital_personalizado_e48017af_2K.jpg?raw=true",                // página 1 – capa
-    CAPA_VIDEO:     "fotos/MAVIDEO03.mp4",           //   (vídeo opcional por cima da foto)
-    DATA_FOTO:      "foto1186.jpg",                // página "Salve a data"
-    GALERIA_FUNDO:  "foto1266.jpg",                // fundo da página "Momentos"
-    LOCAL_FOTO:     "fotos/foto1208.JPG.jpeg",     // página "Quando e onde"
-    DETALHES_FOTO:  "foto1266.jpg",                // página "Detalhes importantes"
-    FINAL_FOTO:     "foto1259.jpg",                // última página
-    FINAL_VIDEO:    "fotos/MAVIDEO02.mp4",         //   (vídeo opcional da última página)
-    PAIS_FOTO:      "foto1202.jpg"                 // só aparece se houver nomes em PAIS (seção 9)
+    CAPA_CONVITE: "foto1186.jpg",   // ← IMAGEM DA CAPA INICIAL
+    CAPA_FOTO: "foto1186.jpg",
+    CAPA_VIDEO: "fotos/MAVIDEO.mp4",
+    DATA_FOTO: "foto1186.jpg",
+    GALERIA_FUNDO: "foto1266.jpg",
+    LOCAL_FOTO: "fotos/foto1208.JPG.jpeg",
+    DETALHES_FOTO: "foto1266.jpg",
+    FINAL_FOTO: "foto1259.jpg",
+    FINAL_VIDEO: "fotos/MAVIDEO02.mp4",
+    PAIS_FOTO: "foto1202.jpg"
   },
-
-  /* Moodboard da página "Momentos": até 6 fotos. Toque na foto = abre grande. */
   GALERIA: ["foto1296.jpg", "foto1202.jpg", "foto1301.jpg", "fotos/foto1208.JPG.jpeg", "foto1266.jpg", "foto1259.jpg"],
-
-  /* Nome em imagem (PNG com fundo transparente). "" = usa o nome escrito. */
   MONOGRAMA: {
     ARQUIVO: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/fotos/Artguru_BackgroundRemove_Texto_em_branco_fundo_rosa_0449e6a2.png?raw=true",
-    LARGURA: 420,                                  // tamanho em px
-    PINTAR_COM_COR_DE_DESTAQUE: true               // true = pinta o desenho com a cor DESTAQUE; false = mantém as cores originais
+    LARGURA: 420,
+    PINTAR_COM_COR_DE_DESTAQUE: true
   },
-
-  /* ───────────── 4. CORES ───────────── */
-  CORES: {
-    FUNDO:    "#f944b7",   // rosa do convite
-    TEXTO:    "#70144E",   // cor de todos os textos
-    DESTAQUE: "#70144E",   // nome, títulos pequenos, linhas e bolinhas
-    IDADE:    "#70144E",   // "XV Anos" da capa
-    BOTAO_FUNDO: "#FFFFFF",// fundo dos botões principais
-    BOTAO_TEXTO: "#70144E",// letra dos botões
-    CAIXA:    "#FFF0F8",   // fundo das janelinhas (dress code, presentes, confirmar)
-    VEU:      0.45         // força do rosa sobre as fotos: 0 = foto pura | 0.45 = suave | 1 = rosa forte
-  },
-
-  /* ───────────── 5. FONTES (nome exato do Google Fonts) ───────────── */
-  FONTES: {
-    SCRIPT:   "Alex Brush",    // nome manuscrito
-    TITULO:   "EB Garamond",   // títulos e frases
-    TEXTO:    "Jost",          // textos pequenos e botões
-    DATA:     "EB Garamond",   // data e contagem
-    DESTAQUE: "Cinzel"         // "XV Anos" da capa
-  },
-
-  /* ───────────── 6. TEXTOS DAS PÁGINAS ───────────── */
+  CORES: { FUNDO: "#f944b7", TEXTO: "#FFFFFF", DESTAQUE: "#FFFFFF", IDADE: "#FFFFFF", BOTAO_FUNDO: "#FFFFFF", BOTAO_TEXTO: "#70144E", CAIXA: "#FFF0F8", VEU: 0.55 },
+  FONTES: { SCRIPT: "Alex Brush", TITULO: "EB Garamond", TEXTO: "Jost", DATA: "EB Garamond", DESTAQUE: "Cinzel" },
   TEXTOS: {
-    CAPA_TOPO:       "Uma nova fase da minha vida<br>está para chegar…",
-    SAVE_TITULO:     "Salve a data",
-    GALERIA_TITULO:  "Momentos",
+    CAPA_TOPO: "Uma nova fase da minha vida<br>está para chegar…",
+    SAVE_TITULO: "Salve a data",
+    GALERIA_TITULO: "Momentos",
     DETALHES_TITULO: "Detalhes importantes",
-    FINAL_TITULO:    "Contamos com você",
-    FINAL_FRASE:     "Sua presença fará esta noite<br>ainda mais especial.",
-    AGRADECIMENTO:   "Sua presença está confirmada e fará esta noite ainda mais especial.<br>Mal posso esperar para celebrar com você."
+    FINAL_TITULO: "Contamos com você",
+    FINAL_FRASE: "Sua presença fará esta noite<br>ainda mais especial.",
+    AGRADECIMENTO: "Sua presença está confirmada e fará esta noite ainda mais especial.<br>Mal posso esperar para celebrar com você."
   },
-
-  /* ───────────── 7. INFORMAÇÕES PARA OS CONVIDADOS ───────────── */
-  DRESS_CODE:     "Traje esporte fino",
-  DRESS_DETALHE:  "Sugerimos roupas confortáveis para dançar.",
+  DRESS_CODE: "Traje esporte fino",
+  DRESS_DETALHE: "Sugerimos roupas confortáveis para dançar.",
   PRESENTE_TEXTO: "Sua presença é o nosso maior presente! Mas, se quiser nos presentear, aqui vão algumas sugestões:",
   PRESENTE_LISTA: ["Vale presente", "Lembrança carinhosa"],
-  PIX:            "",        // chave Pix ("" = esconder o botão de copiar)
-  LISTA_LINK:     "",        // link de lista de presentes ("" = esconder)
+  PIX: "",
+  LISTA_LINK: "",
+  RSVP: { WHATSAPP: "", WEBHOOK_URL: "", PEDIR_TELEFONE: true, PRAZO: "" },
 
-  /* ───────────── 8. CONFIRMAÇÃO DE PRESENÇA ───────────── */
-  RSVP: {
-    WHATSAPP:       "",      // número que recebe: 55 + DDD + número (ex.: 5588999999999)
-    WEBHOOK_URL:    "",      // link do Google Sheets (opcional)
-    PEDIR_TELEFONE: true,
-    PRAZO:          ""       // ex.: "15/01" ("" = não mostrar)
-  },
+  MUSICA: "",       // ← MÚSICA: ex. "musica.mp3" ou link do YouTube
+  SOM_VIRADA: "",   // ← SOM DA PÁGINA: ex. "virada.mp3"
 
-  /* ───────────── 9. MÚSICA E EFEITOS ───────────── */
-  MUSICA:     "",            // link do YouTube ou arquivo .mp3 (toca no primeiro toque)
-  SOM_VIRADA: "",            // som de virar página (opcional, .mp3)
-  PETALAS: {
-    QUANTIDADE:   16,        // quantas pétalas caem na última página
-    TRANSPARENCIA: 0.5       // 1 = opaca | 0.5 = translúcida | 0.2 = quase invisível
-  },
-  PAIS: []                   // nomes dos pais ex.: ["Nome 1", "Nome 2"] (vazio = página escondida)
+  PETALAS: { QUANTIDADE: 16, TRANSPARENCIA: 0.5 },
+  PAIS: []
 };
-/* ═════════════════════ FIM DAS CONFIGURAÇÕES — NÃO MEXA DAQUI PARA BAIXO ═════════════════════ */
+/* ══════ FIM DAS CONFIGURAÇÕES ══════ */
 
-
-const C = CONFIG, T = C.TEXTOS, R = C.RSVP, F = C.FOTOS, $ = s => document.querySelector(s), enc = encodeURIComponent;
-const ok = v => !!v && !/AQUI/i.test(v);
-/* links do GitHub (github.com/.../blob/...) viram links diretos */
+const C = CONFIG, T = C.TEXTOS, R = C.RSVP, F = C.FOTOS, CR = C.CORES;
+const $ = s => document.querySelector(s), enc = encodeURIComponent, ok = v => !!v && !/AQUI/i.test(v);
 const gh = u => String(u || '').replace(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/([^?#]+)(?:[?#].*)?$/i, 'https://raw.githubusercontent.com/$1/$2/$3/$4');
 
-/* fontes */
-const pesos = { 'Cormorant Garamond': ':ital,wght@0,400;0,500;0,600;1,400', 'Jost': ':wght@300;400;500', 'Playfair Display': ':wght@400;500', 'EB Garamond': ':ital,wght@0,400;0,500;0,600;1,400', 'Cinzel': ':wght@400;500;600' };
-const fam = [...new Set(Object.values(C.FONTES))].map(n => 'family=' + enc(n).replace(/%20/g, '+') + (pesos[n] || ''));
-document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fam.join('&')}&display=swap">`);
-const root = document.documentElement.style, CR = C.CORES;
-root.setProperty('--fn', `'${C.FONTES.SCRIPT}','Brush Script MT',cursive`);
-root.setProperty('--ft', `'${C.FONTES.TITULO}',Georgia,serif`);
-root.setProperty('--fx', `'${C.FONTES.TEXTO}',system-ui,sans-serif`);
-root.setProperty('--fd', `'${C.FONTES.DATA}',Georgia,serif`);
-root.setProperty('--fm', `'${C.FONTES.DESTAQUE}',Georgia,serif`);
-root.setProperty('--bg', CR.FUNDO); root.setProperty('--texto', CR.TEXTO); root.setProperty('--dest', CR.DESTAQUE);
-root.setProperty('--idade', CR.IDADE || CR.DESTAQUE); root.setProperty('--btnf', CR.BOTAO_FUNDO); root.setProperty('--btnt', CR.BOTAO_TEXTO);
-root.setProperty('--caixa', CR.CAIXA); root.setProperty('--veu', CR.VEU); root.setProperty('--po', C.PETALAS.TRANSPARENCIA);
+const fam = [...new Set(Object.values(C.FONTES))].map(n => 'family=' + n.replace(/ /g, '+')).join('&');
+document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fam}&display=swap">`);
+const css = (k, v) => document.documentElement.style.setProperty(k, v);
+const FT = C.FONTES;
+[['--fn', FT.SCRIPT], ['--ft', FT.TITULO], ['--fx', FT.TEXTO], ['--fd', FT.DATA], ['--fm', FT.DESTAQUE]].forEach(([k, v]) => css(k, `'${v}'`));
+Object.entries({ bg: CR.FUNDO, texto: CR.TEXTO, dest: CR.DESTAQUE, idade: CR.IDADE, btnf: CR.BOTAO_FUNDO, btnt: CR.BOTAO_TEXTO, caixa: CR.CAIXA, veu: CR.VEU, po: C.PETALAS.TRANSPARENCIA }).forEach(([k, v]) => css('--' + k, v));
 
-/* data */
 const d = new Date(C.DATA_HORA), pad = n => String(n).padStart(2, '0');
+const fmt = o => new Intl.DateTimeFormat('pt-BR', o).format(d);
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const f = o => new Intl.DateTimeFormat('pt-BR', o).format(d);
-const dia = pad(d.getDate()), mes = cap(f({ month: 'long' })), ano = d.getFullYear(), sem = cap(f({ weekday: 'long' }));
-const hora = `${pad(d.getHours())}h${pad(d.getMinutes())}`;
+const dia = pad(d.getDate()), mes = cap(fmt({ month: 'long' })), ano = d.getFullYear();
 const nome = C.NOME.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
-document.title = `${nome} • ${C.IDADE} anos`;
 
-/* monograma */
-const M = C.MONOGRAMA;
-const nomeHtml = ok(M.ARQUIVO)
-  ? (src => `<div class="mono${M.PINTAR_COM_COR_DE_DESTAQUE === false ? ' orig' : ''}" role="img" aria-label="${nome}" style="--mw:${M.LARGURA || 420}px;--m:url('${src}')"><img src="${src}" alt=""></div>`)(gh(M.ARQUIVO))
-  : nome;
-
+const M = C.MONOGRAMA, src = gh(M.ARQUIVO);
+const nomeHtml = ok(M.ARQUIVO) ? `<div class="mono${M.PINTAR_COM_COR_DE_DESTAQUE ? '' : ' orig'}" role="img" aria-label="${nome}" style="--mw:${M.LARGURA}px;--m:url('${src}')"><img src="${src}" alt=""></div>` : nome;
 const mapa = ok(C.LINK_MAPS) ? C.LINK_MAPS : 'https://www.google.com/maps/search/?api=1&query=' + enc(C.LOCAL_NOME + ' ' + C.LOCAL_ENDERECO);
 const wa = (n, msg) => `https://wa.me/${String(n).replace(/\D/g, '')}?text=${enc(msg)}`;
+const pg = (foto, html, video, id) => `<section class="pg"${id ? ` id="${id}"` : ''}><div class="bg" style="background-image:url('${gh(foto)}')">${ok(video) ? `<video src="${gh(video)}" muted loop playsinline preload="metadata" onerror="this.remove()"></video>` : ''}</div>${html}</section>`;
+const fotos = C.GALERIA.filter(ok).slice(0, 6).map(gh);
 
-/* fundos de cada página */
-const FU = { CAPA: [F.CAPA_FOTO, F.CAPA_VIDEO], PAIS: [F.PAIS_FOTO], DATA: [F.DATA_FOTO], GALERIA: [F.GALERIA_FUNDO], LOCAL: [F.LOCAL_FOTO], DETALHES: [F.DETALHES_FOTO], FINAL: [F.FINAL_FOTO, F.FINAL_VIDEO] };
-const bg = k => {
-  const [im, vi] = FU[k] || [];
-  return `<div class="bg"${ok(im) ? ` style="background-image:url('${gh(im)}')"` : ''}>${ok(vi) ? `<video src="${gh(vi)}" muted loop playsinline preload="metadata" onerror="this.remove()"></video>` : ''}</div>`;
-};
-const temPais = C.PAIS && C.PAIS.length;
-const temDress = ok(C.DRESS_CODE), temPres = ok(C.PRESENTE_TEXTO) || (C.PRESENTE_LISTA && C.PRESENTE_LISTA.length);
-const fotosG = (C.GALERIA || []).filter(ok).slice(0, 6).map(gh);
+$('#trilho').innerHTML = [
+  pg(F.CAPA_FOTO, `<p class="kicker in">${T.CAPA_TOPO}</p><h1 class="nomes in">${nomeHtml}</h1>${ok(C.NOME_COMPLETO) ? `<p class="rot in">${C.NOME_COMPLETO}</p>` : ''}<p class="idade in">${C.IDADE_TEXTO}</p>`, F.CAPA_VIDEO, 'p-capa'),
+  C.PAIS.length ? pg(F.PAIS_FOTO, `<h2 class="in">Debaixo da benção<br>dos meus pais</h2><p class="grande in">${C.PAIS.join('<br>')}</p><div class="fio in"></div><p class="grande in">Convido você para celebrar<br>meus ${C.IDADE} anos</p><p class="nomes in">${nome}</p>`) : '',
+  pg(F.DATA_FOTO, `<h2 class="in">${T.SAVE_TITULO}</h2><p class="data in">${dia} ${mes} · ${ano}</p><div class="cont in" id="cont"></div>`),
+  fotos.length ? pg(F.GALERIA_FUNDO, `<h2 class="in">${T.GALERIA_TITULO}</h2><div class="mood in">${fotos.map((g, i) => `<button class="mf m${i + 1}" data-i="${i}"><img src="${g}" alt="${nome}" onerror="this.parentNode.hidden=true"></button>`).join('')}</div><p class="in">Toque nas fotos para ampliar</p>`) : '',
+  pg(F.LOCAL_FOTO, `<p class="rot in">Quando</p><p class="data in">${dia} | ${mes} | ${ano}</p><p class="in">${cap(fmt({ weekday: 'long' }))}, às ${pad(d.getHours())}h${pad(d.getMinutes())}</p><div class="fio in"></div><p class="rot in">Onde</p><p class="grande in">${C.LOCAL_NOME}</p><p class="in">${C.LOCAL_ENDERECO}</p><a class="btn in" href="${mapa}" target="_blank" rel="noopener">Saiba como chegar</a>${ok(C.AVISO_CHEGADA) ? `<p class="in">${C.AVISO_CHEGADA}</p>` : ''}`),
+  pg(F.DETALHES_FOTO, `<p class="rot in">Informações</p><h2 class="in">${T.DETALHES_TITULO}</h2><div class="fio in"></div><button class="btn in" id="bDress">Dress code</button><button class="btn in" id="bPres">Sugestões de presente</button>`),
+  pg(F.FINAL_FOTO, `<h2 class="in">${T.FINAL_TITULO}</h2><p class="kicker in">${T.FINAL_FRASE}</p><button class="btn in" id="abrirRsvp">Confirmar presença</button>${ok(R.WHATSAPP) ? `<p class="in"><a href="${wa(R.WHATSAPP, 'Olá! Tenho uma dúvida.')}" target="_blank" style="color:#fff">Dúvidas? Fale pelo WhatsApp</a></p>` : ''}<button class="btn in" id="rever">Rever o convite</button>`, F.FINAL_VIDEO, 'p-final')
+].join('');
 
-const paginas = [
-  `<section class="pg" id="p-capa">${bg('CAPA')}
-    <p class="kicker in">${T.CAPA_TOPO}</p>
-    <h1 class="nomes in">${nomeHtml}</h1>
-    ${ok(C.NOME_COMPLETO) ? `<p class="rot in">${C.NOME_COMPLETO}</p>` : ''}
-    <p class="idade in">${C.IDADE_TEXTO || C.IDADE + ' anos'}</p></section>`,
+for (let i = 0; i < C.PETALAS.QUANTIDADE; i++) {
+  const s = 12 + Math.random() * 14;
+  $('#p-final').insertAdjacentHTML('beforeend', `<i class="petala" style="left:${Math.random() * 95}%;width:${s}px;height:${s}px;animation-duration:${9 + Math.random() * 7}s;animation-delay:-${Math.random() * 14}s"></i>`);
+  $('#p-final').lastChild.style.position = 'absolute';
+}
 
-  temPais ? `<section class="pg">${bg('PAIS')}
-    <h2 class="in">Debaixo da benção<br>dos meus pais</h2>
-    <div class="pais in"><div>${C.PAIS.join('<br>')}</div></div>
-    <div class="fio in"></div>
-    <p class="convite in">Convido você para celebrar<br>meus ${C.IDADE} anos</p>
-    <div class="nomes in" style="font-size:clamp(2.6rem,13vw,4.6rem)">${nome}</div></section>` : '',
-
-  `<section class="pg">${bg('DATA')}
-    <h2 class="in">${T.SAVE_TITULO}</h2>
-    <p class="data in">${dia} ${mes} · ${ano}</p>
-    <div class="cont in" id="cont"></div></section>`,
-
-  fotosG.length ? `<section class="pg">${bg('GALERIA')}
-    <h2 class="in">${T.GALERIA_TITULO}</h2>
-    <div class="mood in">${fotosG.map((g, k) => `<button class="mf m${k + 1}" type="button" data-i="${k}" aria-label="Ampliar foto ${k + 1}"><img src="${g}" alt="${nome}" onerror="this.closest('.mf').style.display='none'"></button>`).join('')}</div>
-    <p class="mood-dica in">Toque nas fotos para ampliar</p></section>` : '',
-
-  `<section class="pg">${bg('LOCAL')}
-    <p class="rot in">Quando</p>
-    <p class="data in">${dia} | ${mes} | ${ano}</p>
-    <p class="in">${sem}, às ${hora}</p>
-    <div class="fio in"></div>
-    <p class="rot in">Onde</p>
-    <p class="grande in">${C.LOCAL_NOME}</p>
-    <p class="in">${C.LOCAL_ENDERECO}</p>
-    <a class="btn ouro in" href="${mapa}" target="_blank" rel="noopener">Saiba como chegar</a>
-    ${ok(C.AVISO_CHEGADA) ? `<p class="aviso in">${C.AVISO_CHEGADA}</p>` : ''}</section>`,
-
-  (temDress || temPres) ? `<section class="pg">${bg('DETALHES')}
-    <p class="rot in">Informações</p>
-    <h2 class="in">${T.DETALHES_TITULO}</h2>
-    <div class="fio in"></div>
-    ${temDress ? '<button class="btn ouro in" id="bDress">Dress code</button>' : ''}
-    ${temPres ? '<button class="btn in" id="bPres">Sugestões de presente</button>' : ''}</section>` : '',
-
-  `<section class="pg" id="p-final">${bg('FINAL')}<div id="petalas" aria-hidden="true"></div>
-    <h2 class="in">${T.FINAL_TITULO}</h2>
-    <p class="kicker in">${T.FINAL_FRASE}</p>
-    <button class="btn ouro in" id="abrirRsvp">Confirmar presença</button>
-    ${ok(R.WHATSAPP) ? `<p class="aviso in">Tem alguma dúvida?<br><a href="${wa(R.WHATSAPP, `Olá! Tenho uma dúvida sobre os ${C.IDADE} anos de ${nome}.`)}" target="_blank" rel="noopener" style="color:var(--dest);font-weight:500">Pergunte pelo WhatsApp.</a></p>` : ''}
-    <button class="btn in" id="rever">Rever o convite</button></section>`
-].filter(Boolean);
-
-$('#trilho').innerHTML = paginas.join('');
 const pgs = [...document.querySelectorAll('.pg')];
 $('#dots').innerHTML = pgs.map(() => '<i></i>').join('');
-const dots = [...document.querySelectorAll('#dots i')];
+const dots = [...$('#dots').children];
+pgs.forEach(p => p.querySelectorAll('.in').forEach((el, i) => el.style.setProperty('--d', (.3 + i * .12) + 's')));
 
-/* pétalas translúcidas caindo na última página */
-const PETALAS = ["data:image/webp;base64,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", "data:image/webp;base64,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"];
-$('#petalas').innerHTML = Array.from({ length: C.PETALAS.QUANTIDADE }, (_, k) => {
-  const w = 22 + Math.random() * 22;
-  return `<img class="petala" src="${PETALAS[k % 2]}" alt="" style="left:${(Math.random() * 96).toFixed(1)}%;width:${w.toFixed(0)}px;--s:${(Math.random() * 90 - 45) | 0}px;animation-duration:${(9 + Math.random() * 7).toFixed(1)}s;animation-delay:-${(Math.random() * 14).toFixed(1)}s">`;
-}).join('');
-
-/* ---------- carrossel ---------- */
+/* páginas */
 const sVira = ok(C.SOM_VIRADA) ? new Audio(gh(C.SOM_VIRADA)) : null;
-const trilho = $('#trilho'), folha = $('#folha'); let atual = -1, busy = false;
-function ir(n, som = true) {
+let atual = -1;
+function ir(n) {
   n = Math.max(0, Math.min(pgs.length - 1, n));
   if (n === atual) return;
-  if (som && sVira && atual >= 0) { sVira.currentTime = 0; sVira.play().catch(() => {}); }
+  if (sVira && atual >= 0) { sVira.currentTime = 0; sVira.play().catch(() => {}); }
   atual = n;
-  trilho.style.transform = `translateX(${-n * 100}%)`;
+  $('#trilho').style.transform = `translateX(${-n * 100}%)`;
   pgs.forEach((p, i) => {
     p.classList.toggle('on', i === n);
     const v = p.querySelector('video');
@@ -369,139 +215,80 @@ function ir(n, som = true) {
   dots.forEach((x, i) => x.classList.toggle('on', i === n));
   $('#canto').hidden = n === pgs.length - 1;
 }
-function virar(n) {
-  n = Math.max(0, Math.min(pgs.length - 1, n));
-  if (busy || n === atual) return;
-  busy = true;
-  const c = pgs[atual].cloneNode(true);
-  c.removeAttribute('id'); c.querySelectorAll('video').forEach(v => v.remove());
-  folha.innerHTML = '<div class="f"><div class="face frente"></div><div class="face verso"></div></div>';
-  const fr = folha.querySelector('.frente'); fr.append(c); fr.insertAdjacentHTML('beforeend', '<i class="sombra"></i>');
-  folha.style.display = 'block';
-  trilho.style.transition = 'none'; ir(n); void trilho.offsetWidth; trilho.style.transition = '';
-  const fim = () => { folha.style.display = 'none'; folha.innerHTML = ''; busy = false; };
-  folha.firstChild.addEventListener('animationend', e => { if (e.animationName === 'vira') fim(); });
-  setTimeout(() => { if (busy) fim(); }, 1500);
-}
-pgs.forEach(p => p.querySelectorAll('.in').forEach((el, i) => el.style.setProperty('--d', (.45 + i * .12) + 's')));
-$('#canto').onclick = () => virar(atual + 1);
-$('#rever').onclick = () => ir(0);
+ir(0);
+$('#canto').onclick = () => ir(atual + 1);
+let x0 = 0;
+$('#deck').addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+$('#deck').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(atual + (dx < 0 ? 1 : -1)); }, { passive: true });
+let tw = 0;
+$('#deck').addEventListener('wheel', e => { const v = e.deltaX || e.deltaY; if (Date.now() - tw < 900 || Math.abs(v) < 20) return; tw = Date.now(); ir(atual + (v > 0 ? 1 : -1)); }, { passive: true });
 
-const deck = $('#deck'); let x0 = null, dx = 0, tw = 0;
-deck.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; dx = 0; trilho.style.transition = 'none'; }, { passive: true });
-deck.addEventListener('touchmove', e => { if (x0 === null) return; dx = e.touches[0].clientX - x0; trilho.style.transform = `translateX(calc(${-atual * 100}% + ${dx}px))`; }, { passive: true });
-deck.addEventListener('touchend', () => {
-  if (x0 === null) return; x0 = null; trilho.style.transition = '';
-  const alvo = Math.abs(dx) > 60 ? atual + (dx < 0 ? 1 : -1) : atual;
-  trilho.style.transform = `translateX(${-atual * 100}%)`;
-  ir(alvo);
-});
-deck.addEventListener('wheel', e => { const n = Date.now(), v = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (n - tw < 900 || Math.abs(v) < 20) return; tw = n; ir(atual + (v > 0 ? 1 : -1)); }, { passive: true });
-
-/* ---------- moodboard: foto em tela cheia ---------- */
-const lb = $('#lb'), lbImg = $('#lbImg'), lbC = $('#lbC'); let lbI = 0, lbX0 = 0;
-const lbMostra = i => { lbI = (i + fotosG.length) % fotosG.length; lbImg.src = fotosG[lbI]; lbC.textContent = (lbI + 1) + ' / ' + fotosG.length; };
-const lbAbre = i => { lbMostra(i); lb.classList.add('on'); };
-const lbFecha = () => { lb.classList.remove('on'); lbImg.removeAttribute('src'); };
-document.querySelectorAll('.mf').forEach(b => b.onclick = () => lbAbre(+b.dataset.i));
-$('#lbX').onclick = lbFecha; $('#lbP').onclick = () => lbMostra(lbI - 1); $('#lbN').onclick = () => lbMostra(lbI + 1);
-lb.onclick = e => { if (e.target === lb) lbFecha(); };
-lb.addEventListener('touchstart', e => { lbX0 = e.changedTouches[0].clientX; }, { passive: true });
-lb.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - lbX0; if (Math.abs(dx) > 50) lbMostra(lbI + (dx < 0 ? 1 : -1)); }, { passive: true });
-
+/* capa do convite */
+const capa = $('#capa');
+capa.style.backgroundImage = `url('${gh(F.CAPA_CONVITE)}')`;
+capa.innerHTML = `<div class="nomes">${nomeHtml}</div><p class="idade">${C.IDADE_TEXTO}</p><p class="data">${dia} de ${mes.toLowerCase()} de ${ano}</p><button>Abrir convite</button>`;
+pgs[0].classList.remove('on');
+capa.querySelector('button').onclick = () => { capa.classList.add('aberta'); pgs[0].classList.add('on'); };
+$('#rever').onclick = () => { ir(0); capa.classList.remove('aberta'); pgs[0].classList.remove('on'); };
 addEventListener('keydown', e => {
-  if (lb.classList.contains('on')) {
-    if (e.key === 'Escape') lbFecha();
-    if (e.key === 'ArrowRight') lbMostra(lbI + 1);
-    if (e.key === 'ArrowLeft') lbMostra(lbI - 1);
-    return;
-  }
-  if (modal.classList.contains('on')) { if (e.key === 'Escape') fechar(); return; }
-  if (e.key === 'ArrowRight' || e.key === 'PageDown') virar(atual + 1);
-  if (e.key === 'ArrowLeft' || e.key === 'PageUp') ir(atual - 1);
+  if (!capa.classList.contains('aberta')) return;
+  if (e.key === 'ArrowRight') ir(atual + 1);
+  if (e.key === 'ArrowLeft') ir(atual - 1);
 });
-ir(0, false);
 
-/* contagem regressiva */
+/* fotos grandes */
+let lbI = 0;
+const mostra = i => { lbI = (i + fotos.length) % fotos.length; $('#lbImg').src = fotos[lbI]; $('#lb').classList.add('on'); };
+document.querySelectorAll('.mf').forEach(b => b.onclick = () => mostra(+b.dataset.i));
+$('#lbX').onclick = () => $('#lb').classList.remove('on');
+$('#lbP').onclick = () => mostra(lbI - 1);
+$('#lbN').onclick = () => mostra(lbI + 1);
+
+/* contagem */
 function conta() {
-  const dif = d - new Date(), el = $('#cont');
-  if (dif <= 0) { el.innerHTML = '<p class="grande">Hoje é o grande dia!</p>'; return; }
-  const v = [Math.floor(dif / 864e5), Math.floor(dif % 864e5 / 36e5), Math.floor(dif % 36e5 / 6e4), Math.floor(dif % 6e4 / 1e3)];
-  el.innerHTML = v.map((n, i) => `<div><b>${pad(n)}</b><span>${['Dias', 'Horas', 'Min', 'Seg'][i]}</span></div>`).join('');
+  const t = Math.max(0, d - new Date());
+  $('#cont').innerHTML = [t / 864e5, t % 864e5 / 36e5, t % 36e5 / 6e4, t % 6e4 / 1e3].map((n, i) => `<div><b>${pad(Math.floor(n))}</b><span>${['Dias', 'Horas', 'Min', 'Seg'][i]}</span></div>`).join('');
 }
 conta(); setInterval(conta, 1000);
 
-/* música (YouTube ou MP3): começa no primeiro toque */
-const audio = $('#audio'), mb = $('#musicBtn'), MUS = ok(C.MUSICA) ? gh(C.MUSICA) : null;
-const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/); return m ? m[1] : null; };
-const MID = MUS && ytId(MUS);
-let mp = null, mReady = false, pend = false;
-const tocando = () => MID ? !!(mp && mReady && mp.getPlayerState() === 1) : !audio.paused;
-function tocar(on) {
-  if (MID) { if (!mReady) { pend = on; return; } on ? mp.playVideo() : mp.pauseVideo(); }
-  else if (on) audio.play().then(() => mb.classList.add('tocando')).catch(() => {});
-  else { audio.pause(); mb.classList.remove('tocando'); }
-}
-if (MUS) {
-  mb.classList.add('ativo');
+/* música: começa no primeiro toque */
+const audio = $('#audio'), mb = $('#musicBtn');
+if (ok(C.MUSICA)) {
+  const MID = (C.MUSICA.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
+  let yt, pronto = false, quer = false;
+  const tocar = on => {
+    quer = on; mb.classList.toggle('tocando', on);
+    if (MID) { if (pronto) on ? yt.playVideo() : yt.pauseVideo(); }
+    else on ? audio.play().catch(() => mb.classList.remove('tocando')) : audio.pause();
+  };
   if (MID) {
-    const box = document.createElement('div'); box.id = 'ytm';
-    box.style.cssText = 'position:fixed;right:0;top:0;width:200px;height:200px;opacity:.01;pointer-events:none;z-index:0';
-    document.body.appendChild(box);
-    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
-    window.onYouTubeIframeAPIReady = () => { mp = new YT.Player('ytm', { videoId: MID, playerVars: { controls: 0, playsinline: 1, rel: 0 }, events: {
-      onReady: () => { mReady = true; mp.setVolume(70); if (pend) mp.playVideo(); },
-      onStateChange: e => { if (e.data === 0) { mp.seekTo(0); mp.playVideo(); } mb.classList.toggle('tocando', e.data === 1); } } }); };
-  } else audio.src = MUS;
-  const evs = ['pointerdown', 'keydown', 'touchend'];
-  const parar = () => evs.forEach(t => removeEventListener(t, iniciar));
-  function iniciar(e) { if (e.target.closest && e.target.closest('#musicBtn')) return; tocar(true); parar(); }
-  evs.forEach(t => addEventListener(t, iniciar));
-  mb.onclick = e => { e.stopPropagation(); parar(); tocar(!tocando()); };
+    document.body.insertAdjacentHTML('beforeend', '<div style="position:fixed;top:0;left:0;opacity:.01;pointer-events:none;z-index:-1"><div id="ytm"></div></div>');
+    window.onYouTubeIframeAPIReady = () => yt = new YT.Player('ytm', { width: 200, height: 200, videoId: MID, playerVars: { playsinline: 1, loop: 1, playlist: MID }, events: { onReady: () => { pronto = true; if (quer) yt.playVideo(); } } });
+    document.head.appendChild(Object.assign(document.createElement('script'), { src: 'https://www.youtube.com/iframe_api' }));
+  } else audio.src = gh(C.MUSICA);
+  mb.style.display = 'block';
+  const primeiro = e => { if (e.target === mb) return; tocar(true); removeEventListener('click', primeiro, true); };
+  addEventListener('click', primeiro, true);
+  mb.onclick = () => { removeEventListener('click', primeiro, true); tocar(!mb.classList.contains('tocando')); };
 }
 
 /* janelinhas */
 const modal = $('#modal'), caixa = $('#caixa');
-const fechar = () => modal.classList.remove('on');
-modal.onclick = e => { if (e.target === modal) fechar(); };
-const abrir = h => { caixa.innerHTML = h + '<button class="btn" id="fx">Fechar</button>'; modal.classList.add('on'); $('#fx').onclick = fechar; };
-
-if (temDress) $('#bDress').onclick = () => abrir(
-  `<p class="rot">Dress code</p><h2>${cap(C.DRESS_CODE.toLowerCase())}</h2>${ok(C.DRESS_DETALHE) ? `<p>${C.DRESS_DETALHE}</p>` : ''}`);
-
-if (temPres) $('#bPres').onclick = () => {
-  abrir(`<p class="rot">Presentes</p><h2>Sugestões de presente</h2>
-    ${ok(C.PRESENTE_TEXTO) ? `<p>${C.PRESENTE_TEXTO}</p>` : ''}
-    ${(C.PRESENTE_LISTA || []).map(i => `<p>• ${i}</p>`).join('')}
-    ${ok(C.PIX) ? '<button class="btn ouro" id="cp">Copiar chave Pix</button>' : ''}
-    ${ok(C.LISTA_LINK) ? `<a class="btn ouro" style="text-align:center" href="${C.LISTA_LINK}" target="_blank" rel="noopener">Ver lista de presentes</a>` : ''}`);
-  const cp = $('#cp');
-  if (cp) cp.onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(C.PIX) : Promise.reject()).then(() => cp.textContent = 'Chave copiada!').catch(() => cp.textContent = C.PIX); };
+const abrir = h => { caixa.innerHTML = h + '<button class="btn" id="fx">Fechar</button>'; modal.classList.add('on'); $('#fx').onclick = () => modal.classList.remove('on'); };
+modal.onclick = e => { if (e.target === modal) modal.classList.remove('on'); };
+$('#bDress').onclick = () => abrir(`<p class="rot">Dress code</p><h2>${C.DRESS_CODE}</h2><p>${C.DRESS_DETALHE}</p>`);
+$('#bPres').onclick = () => {
+  abrir(`<p class="rot">Presentes</p><h2>Sugestões de presente</h2><p>${C.PRESENTE_TEXTO}</p>${C.PRESENTE_LISTA.map(i => `<p>• ${i}</p>`).join('')}${ok(C.PIX) ? '<button class="btn ouro" id="cp">Copiar chave Pix</button>' : ''}${ok(C.LISTA_LINK) ? `<a class="btn ouro" href="${C.LISTA_LINK}" target="_blank">Ver lista de presentes</a>` : ''}`);
+  if ($('#cp')) $('#cp').onclick = () => navigator.clipboard.writeText(C.PIX).then(() => $('#cp').textContent = 'Chave copiada!').catch(() => $('#cp').textContent = C.PIX);
 };
-
-/* confirmação de presença */
 $('#abrirRsvp').onclick = () => {
-  caixa.innerHTML = `
-    <p class="rot">Confirmação</p><h2>Confirmar presença</h2>
-    <p>Preencha seus dados para confirmar que estará conosco.</p>
-    <p style="font-size:.85rem">Por gentileza, confirme sua presença${ok(R.PRAZO) ? ' até ' + R.PRAZO : ''}.</p>
-    <form id="fr" style="display:grid;gap:14px">
-      <label>Nome completo<input name="nome" required autocomplete="name"></label>
-      ${R.PEDIR_TELEFONE ? '<label>Telefone (opcional)<input name="tel" type="tel" autocomplete="tel"></label>' : ''}
-      <button class="btn ouro" type="submit">Confirmar</button>
-    </form>`;
-  modal.classList.add('on');
+  abrir(`<p class="rot">Confirmação</p><h2>Confirmar presença</h2>${ok(R.PRAZO) ? `<p>Confirme até ${R.PRAZO}.</p>` : ''}<form id="fr" style="display:grid;gap:14px"><label>Nome completo<input name="nome" required></label>${R.PEDIR_TELEFONE ? '<label>Telefone (opcional)<input name="tel" type="tel"></label>' : ''}<button class="btn ouro">Confirmar</button></form>`);
   $('#fr').onsubmit = e => {
     e.preventDefault();
-    const n = e.target.nome.value.trim(), tel = e.target.tel ? e.target.tel.value.trim() : '';
-    if (ok(R.WEBHOOK_URL)) fetch(R.WEBHOOK_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ nome: n, telefone: tel, data: new Date().toISOString() }) }).catch(() => {});
-    if (ok(R.WHATSAPP)) window.open(wa(R.WHATSAPP, `Olá! Aqui é ${n}${tel ? ' (' + tel + ')' : ''}. Confirmo minha presença nos ${C.IDADE} anos de ${nome} (${dia}/${pad(d.getMonth() + 1)}/${ano}).`), '_blank');
-    caixa.innerHTML = `
-      <h2>Obrigado(a), ${n.split(' ')[0]}!</h2>
-      <p>${T.AGRADECIMENTO}</p>
-      <p>Com carinho,<br><b>${nome}</b></p>
-      <button class="btn" id="fx">Fechar</button>`;
-    $('#fx').onclick = fechar;
+    const f = new FormData(e.target), n = f.get('nome').trim(), tel = (f.get('tel') || '').trim();
+    if (ok(R.WEBHOOK_URL)) fetch(R.WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ nome: n, telefone: tel, data: new Date().toISOString() }) }).catch(() => {});
+    if (ok(R.WHATSAPP)) window.open(wa(R.WHATSAPP, `Olá! Aqui é ${n}${tel ? ' (' + tel + ')' : ''}. Confirmo minha presença nos ${C.IDADE} anos de ${nome}.`), '_blank');
+    abrir(`<h2>Obrigado(a), ${n.split(' ')[0]}!</h2><p>${T.AGRADECIMENTO}</p><p>Com carinho,<br><b>${nome}</b></p>`);
   };
 };
 </script>
