@@ -15,10 +15,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 [hidden]{display:none!important}
 #deck{position:fixed;inset:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #trilho{display:flex;height:100%;transition:transform .9s cubic-bezier(.65,0,.35,1)}
-.pg{flex:0 0 100%;height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:76px 28px 72px;overflow:hidden;text-shadow:0 1px 8px rgba(40,0,28,.8)}
+.pg{flex:0 0 100%;height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:76px 28px 72px;overflow:hidden;text-shadow:0 1px 8px rgba(90,35,30,.85)}
 .bg{position:absolute;inset:0;background:linear-gradient(160deg,#ffb3e0,var(--bg) 70%) center/cover}
 .bg video{width:100%;height:100%;object-fit:cover;display:block}
-.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(70,8,48,calc(var(--veu)*.8)),rgba(70,8,48,var(--veu)))}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(244,188,179,calc(var(--veu)*.8)),rgba(244,188,179,var(--veu)))}
 #p-capa{justify-content:flex-end}
 .pg>*:not(.bg){position:relative;z-index:1}
 .in{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease var(--d,0s),transform 1.2s ease var(--d,0s)}
@@ -32,7 +32,7 @@ h2{font-family:var(--ft),serif;font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem
 .idade{font-family:var(--fm),serif;font-size:clamp(2.2rem,10vw,3.4rem);color:var(--idade);letter-spacing:.08em;line-height:1;text-transform:uppercase}
 .fio{width:56px;height:1px;background:var(--dest)}
 .cont{display:flex;gap:10px;justify-content:center}
-.cont div{min-width:70px;padding:12px 6px;border:1px solid #fff;border-radius:18px;background:rgba(70,8,48,.45)}
+.cont div{min-width:70px;padding:12px 6px;border:1px solid #fff;border-radius:18px;background:rgba(244,188,179,.6)}
 .cont b{display:block;font-family:var(--fd),serif;font-size:1.8rem;font-weight:500}
 .cont span{font-size:.8rem}
 .mood{position:relative;width:min(100%,420px,calc(62vh*4/5));aspect-ratio:4/5}
@@ -57,19 +57,29 @@ h2{font-family:var(--ft),serif;font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem
 #dots{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px;z-index:20}
 #dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}
 #dots i.on{background:#fff;transform:scale(1.5)}
-#musicBtn{position:fixed;top:14px;right:14px;z-index:46;width:42px;height:42px;border-radius:50%;border:1px solid #fff;background:rgba(70,8,48,.45);color:#fff;display:none}
+#musicBtn{position:fixed;top:14px;right:14px;z-index:46;width:42px;height:42px;border-radius:50%;border:1px solid #fff;background:rgba(244,188,179,.6);color:#fff;display:none}
 #musicBtn.tocando{animation:giro 6s linear infinite}
 @keyframes giro{to{transform:rotate(360deg)}}
-#modal{position:fixed;inset:0;z-index:50;background:rgba(112,20,78,.55);display:none;align-items:center;justify-content:center;padding:20px}
+#modal{position:fixed;inset:0;z-index:50;background:rgba(244,188,179,.75);display:none;align-items:center;justify-content:center;padding:20px}
 #modal.on{display:flex}
 .caixa{--texto:#70144E;--dest:#70144E;color:var(--texto);width:min(380px,100%);max-height:92vh;overflow:auto;background:var(--caixa);border-radius:28px;padding:32px 24px;text-align:center;display:grid;gap:14px}
 .caixa label{display:grid;gap:6px;text-align:left;font-size:.9rem}
 .caixa input{font:inherit;padding:13px 16px;border-radius:14px;border:1px solid rgba(112,20,78,.35)}
 .caixa .btn{background:rgba(112,20,78,.1)}
-.caixa .btn.ouro{background:var(--vinho);color:#fff}
-#canto{position:fixed;right:0;bottom:0;z-index:25;width:92px;height:92px;border:0;background:linear-gradient(135deg,transparent 50%,#9A1870 50%)}
-#canto::after{content:"";position:absolute;inset:0;background:#FFF6F7;clip-path:polygon(0 0,100% 0,0 100%)}
-#canto span{position:absolute;z-index:1;left:32%;top:32%;transform:translate(-50%,-50%) rotate(-45deg);white-space:nowrap;font-style:italic;font-size:.68rem;color:#70144E}
+.caixa .btn.ouro{background:#f4bcb3;color:#70144E}
+#canto{position:fixed;right:0;bottom:0;z-index:46;width:92px;height:92px;border:0;background:none;transform-origin:100% 100%;filter:drop-shadow(-2px -2px 5px rgba(0,0,0,.3));animation:dobra 6s ease-in-out infinite}
+@keyframes dobra{0%,72%,100%{transform:scale(1)}80%{transform:scale(1.25)}88%{transform:scale(1.04)}95%{transform:scale(1.16)}}
+#canto::before{content:"";position:absolute;inset:0;background:#f4bcb3;clip-path:polygon(100% 0,100% 100%,0 100%)}
+#canto::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#FFF6F7,#F1D3DA);clip-path:polygon(0 0,100% 0,0 100%)}
+#canto span{position:absolute;z-index:1;left:32%;top:32%;transform:translate(-50%,-50%) rotate(-45deg);white-space:nowrap;font-family:var(--ft),serif;font-style:italic;font-size:.68rem;color:#70144E}
+#folha{position:fixed;inset:0;z-index:40;perspective:1800px;pointer-events:none;display:none;overflow:hidden}
+#folha .f{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;animation:vira 1.1s cubic-bezier(.6,0,.3,1) forwards}
+#folha .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+#folha .verso{transform:rotateY(180deg);background:linear-gradient(90deg,#F1D3DA,#FFF6F7)}
+#folha .pg{width:100%;height:100%;flex:none}
+#folha .sombra{position:absolute;inset:0;z-index:5;background:linear-gradient(90deg,transparent,rgba(0,0,0,.4));opacity:0;animation:somb 1.1s forwards}
+@keyframes vira{to{transform:rotateY(-180deg)}}
+@keyframes somb{to{opacity:1}}
 .mono{margin:0 auto;width:min(var(--mw),92vw);background:var(--dest);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .mono img{display:block;width:100%;max-height:46vh;visibility:hidden}
 .mono.orig{background:none;-webkit-mask:none;mask:none}
@@ -77,12 +87,12 @@ h2{font-family:var(--ft),serif;font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem
 .petala{position:absolute;top:0;background:linear-gradient(135deg,#fff,#ff9fd4);border-radius:80% 0;opacity:var(--po);pointer-events:none;animation:cai 10s linear infinite}
 @keyframes cai{from{transform:translateY(-12vh) rotate(0)}to{transform:translateY(112vh) rotate(400deg)}}
 /* capa do convite */
-#capa{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;text-align:center;color:#fff;padding:48px 24px;background:#70144E center/cover;text-shadow:0 1px 10px rgba(40,0,28,.8);transition:transform .9s,visibility .9s}
-#capa::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(60,8,42,.15) 30%,rgba(60,8,42,.85))}
+#capa{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;text-align:center;color:#fff;padding:48px 24px;background:#f4bcb3 center/cover;text-shadow:0 1px 10px rgba(90,35,30,.85);padding-bottom:104px}
+#capa::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(244,188,179,.05) 30%,rgba(244,188,179,.9))}
 #capa::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.75);border-radius:180px 180px 14px 14px;pointer-events:none}
 #capa>*{position:relative;z-index:1}
 #capa .nomes{width:100%}
-#capa.aberta{transform:translateY(-100%);visibility:hidden}
+#capa.aberta{visibility:hidden}
 #capa button{background:none;color:#fff;border:1px solid #fff;border-radius:980px;padding:13px 34px;z-index:2}
 </style>
 </head>
@@ -90,6 +100,7 @@ h2{font-family:var(--ft),serif;font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem
 <div id="capa"></div>
 <main id="deck"><div id="trilho"></div></main>
 <button id="canto" aria-label="Próxima página"><span>Próxima página</span></button>
+<div id="folha"></div>
 <nav id="dots"></nav>
 <button id="musicBtn" aria-label="Música">♫</button>
 <div id="modal"><div class="caixa" id="caixa"></div></div>
@@ -216,10 +227,33 @@ function ir(n) {
   $('#canto').hidden = n === pgs.length - 1;
 }
 ir(0);
-$('#canto').onclick = () => ir(atual + 1);
-let x0 = 0;
-$('#deck').addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
-$('#deck').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(atual + (dx < 0 ? 1 : -1)); }, { passive: true });
+const folha = $('#folha'); let ocupado = false;
+function folhear(el, depois) {
+  ocupado = true;
+  const c = el.cloneNode(true);
+  if (c.classList.contains('pg')) c.removeAttribute('id');
+  c.querySelectorAll('video').forEach(v => v.remove());
+  folha.innerHTML = '<div class="f"><div class="face frente"></div><div class="face verso"></div></div>';
+  const fr = folha.querySelector('.frente'); fr.append(c); fr.insertAdjacentHTML('beforeend', '<i class="sombra"></i>');
+  folha.style.display = 'block';
+  depois();
+  setTimeout(() => { folha.style.display = 'none'; folha.innerHTML = ''; ocupado = false; }, 1100);
+}
+function virar(n) {
+  if (ocupado || n === atual || n < 0 || n >= pgs.length) return;
+  const t = $('#trilho');
+  folhear(pgs[atual], () => { t.style.transition = 'none'; ir(n); void t.offsetWidth; t.style.transition = ''; });
+}
+$('#canto').onclick = () => capa.classList.contains('aberta') ? virar(atual + 1) : abrirCapa();
+let x0 = null, dx = 0;
+const deck = $('#deck'), trilho = $('#trilho');
+deck.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; dx = 0; trilho.style.transition = 'none'; }, { passive: true });
+deck.addEventListener('touchmove', e => { if (x0 === null) return; dx = e.touches[0].clientX - x0; trilho.style.transform = `translateX(calc(${-atual * 100}% + ${dx}px))`; }, { passive: true });
+deck.addEventListener('touchend', () => {
+  if (x0 === null) return; x0 = null; trilho.style.transition = '';
+  trilho.style.transform = `translateX(${-atual * 100}%)`;
+  if (Math.abs(dx) > 60) ir(atual + (dx < 0 ? 1 : -1));
+});
 let tw = 0;
 $('#deck').addEventListener('wheel', e => { const v = e.deltaX || e.deltaY; if (Date.now() - tw < 900 || Math.abs(v) < 20) return; tw = Date.now(); ir(atual + (v > 0 ? 1 : -1)); }, { passive: true });
 
@@ -228,11 +262,19 @@ const capa = $('#capa');
 capa.style.backgroundImage = `url('${gh(F.CAPA_CONVITE)}')`;
 capa.innerHTML = `<div class="nomes">${nomeHtml}</div><p class="idade">${C.IDADE_TEXTO}</p><p class="data">${dia} de ${mes.toLowerCase()} de ${ano}</p><button>Abrir convite</button>`;
 pgs[0].classList.remove('on');
-capa.querySelector('button').onclick = () => { capa.classList.add('aberta'); pgs[0].classList.add('on'); };
+function abrirCapa() {
+  if (ocupado || capa.classList.contains('aberta')) return;
+  if (sVira) { sVira.currentTime = 0; sVira.play().catch(() => {}); }
+  folhear(capa, () => { capa.classList.add('aberta'); pgs[0].classList.add('on'); });
+}
+capa.querySelector('button').onclick = abrirCapa;
+let cx = 0;
+capa.addEventListener('touchstart', e => cx = e.touches[0].clientX, { passive: true });
+capa.addEventListener('touchend', e => { if (e.changedTouches[0].clientX - cx < -60) abrirCapa(); }, { passive: true });
 $('#rever').onclick = () => { ir(0); capa.classList.remove('aberta'); pgs[0].classList.remove('on'); };
 addEventListener('keydown', e => {
   if (!capa.classList.contains('aberta')) return;
-  if (e.key === 'ArrowRight') ir(atual + 1);
+  if (e.key === 'ArrowRight') virar(atual + 1);
   if (e.key === 'ArrowLeft') ir(atual - 1);
 });
 
