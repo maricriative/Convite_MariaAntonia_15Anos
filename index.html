@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-:root{--bg:#3E1722;--azul:#5A2236;--ouro:#E9B8C2;--texto:#FFF1F3;
+:root{--bg:#3E1722;--azul:#5A2236;--ouro:#f944b7;--texto:#FFF1F3;
   --fn:'Alex Brush','Brush Script MT',cursive;--ft:'EB Garamond',Georgia,serif;--fx:'Jost',system-ui,sans-serif;--fd:'EB Garamond',Georgia,serif;--fm:'Cormorant Garamond',Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--texto);font-family:var(--fx);font-weight:300;-webkit-font-smoothing:antialiased}
@@ -53,7 +53,7 @@ h2{font-family:var(--ft);font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem);line
 .pais small{display:block;font-family:var(--fx);font-size:.9rem;color:var(--ouro);margin-bottom:4px}
 .aviso{max-width:340px;font-size:.92rem;opacity:.8}
 .cont{display:flex;gap:10px;justify-content:center}
-.cont div{min-width:70px;padding:12px 6px;border:1px solid rgba(233,184,194,.55);border-radius:18px;background:rgba(255,255,255,.06)}
+.cont div{min-width:70px;padding:12px 6px;border:1px solid rgba(249,68,183,.7);border-radius:18px;background:rgba(255,255,255,.06)}
 .cont b{display:block;font-family:var(--fd);font-size:1.8rem;font-weight:500;line-height:1.2;font-variant-numeric:lining-nums}
 .cont span{font-size:.8rem;opacity:.8}
 
@@ -62,9 +62,9 @@ h2{font-family:var(--ft);font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem);line
   transition:background .2s;animation:respira 3.6s ease-in-out 1.8s infinite}
 .btn.in{transition:opacity 1.2s ease var(--d,0s),transform 1.2s ease var(--d,0s),filter 1.2s ease var(--d,0s),background .2s}
 .btn:hover{background:rgba(255,255,255,.26);animation-play-state:paused}
-.btn.ouro{background:var(--ouro);color:var(--bg);font-weight:500}
-.btn.ouro:hover{background:#F3CBD3}
-@keyframes respira{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(233,184,194,0)}50%{transform:scale(1.05);box-shadow:0 0 18px 2px rgba(233,184,194,.4)}}
+.btn.ouro{background:var(--ouro);color:#fff;font-weight:500}
+.btn.ouro:hover{background:#fb6cc7}
+@keyframes respira{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(249,68,183,0)}50%{transform:scale(1.05);box-shadow:0 0 18px 2px rgba(249,68,183,.5)}}
 
 #dots{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:10px;z-index:20}
 #dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s}
@@ -76,7 +76,7 @@ h2{font-family:var(--ft);font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem);line
 
 #modal{position:fixed;inset:0;z-index:50;background:rgba(30,8,14,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
 #modal.on{display:flex}
-.caixa{width:min(380px,100%);max-height:92svh;overflow:auto;background:var(--azul);border:1px solid rgba(233,184,194,.55);border-radius:28px;padding:32px 24px;text-align:center;display:grid;gap:14px}
+.caixa{width:min(380px,100%);max-height:92svh;overflow:auto;background:var(--azul);border:1px solid rgba(249,68,183,.7);border-radius:28px;padding:32px 24px;text-align:center;display:grid;gap:14px}
 #modal.on .caixa{animation:pop .5s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(14px)}}
 .caixa label{display:grid;gap:6px;text-align:left;font-size:.9rem}
@@ -187,12 +187,13 @@ const CONFIG = {
   /* PAIS (APAGUE OS NOMES, DEIXANDO [], PARA ESCONDER A PÁGINA) */
   PAIS: [],
 
-  /* FUNDOS DE CADA PÁGINA: IMAGEM E/OU VÍDEO MP4 (TOCA MUDO EM LOOP) */
+  /* FUNDOS DE CADA PÁGINA: IMAGEM E/OU VÍDEO MP4 (TOCA MUDO EM LOOP)
+     Cada fundo aceita UMA imagem (um link só entre aspas). */
   FUNDOS: {
     CAPA:  { IMAGEM: "1186.jpg", VIDEO: "fotos/MAVIDEO.mp4" },
     PAIS:  { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1202.jpg?raw=true", VIDEO: "" },
-    DATA:  { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1186.jpg?raw=true"", VIDEO: "" },
-    GALERIA: { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1266.jpg?raw=true","https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1202.jpg?raw=true", "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1266.jpg?raw=true" VIDEO: "" },
+    DATA:  { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1186.jpg?raw=true", VIDEO: "" },
+    GALERIA: { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1266.jpg?raw=true", VIDEO: "" },
     LOCAL: { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/fotos/foto1208.JPG.jpeg?raw=true", VIDEO: "" },
     DETALHES: { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1266.jpg?raw=true", VIDEO: "" },
     FINAL: { IMAGEM: "1259.jpg", VIDEO: "fotos/MAVIDEO02.mp4" }
@@ -222,14 +223,16 @@ const CONFIG = {
     AGRADECIMENTO: "Sua presença está confirmada e fará esta noite ainda mais especial.<br>Mal posso esperar para celebrar com você."
   },
 
-  /* CORES */
-  CORES: { FUNDO: "#3E1722", AZUL: "#5A2236", OURO: "#E9B8C2", TEXTO: "#FFF1F3", IDADE: "#F53FA7" }
+  /* CORES — OURO = COR PRINCIPAL DO CONVITE (nomes, títulos pequenos, botões, linhas, bolinhas) */
+  CORES: { FUNDO: "#3E1722", AZUL: "#5A2236", OURO: "#f944b7", TEXTO: "#FFF1F3", IDADE: "#f944b7" }
 };
 /* ======================== FIM DAS CONFIGURAÇÕES ======================== */
 
 
 const C = CONFIG, T = C.TEXTOS, R = C.RSVP, $ = s => document.querySelector(s), enc = encodeURIComponent;
 const ok = v => !!v && !/AQUI/i.test(v);
+/* links do GitHub (github.com/.../blob/...) viram links diretos que abrem no celular */
+const gh = u => String(u || '').replace(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/([^?#]+)(?:[?#].*)?$/i, 'https://raw.githubusercontent.com/$1/$2/$3/$4');
 /* fontes configuráveis */
 const pesos = { 'Cormorant Garamond': ':ital,wght@0,400;0,500;0,600;1,400', 'Jost': ':wght@300;400;500', 'Playfair Display': ':wght@400;500', 'EB Garamond': ':ital,wght@0,400;0,500;0,600;1,400', 'Cinzel': ':wght@400;500;600' };
 const fam = [], ff = [];
@@ -256,7 +259,7 @@ const hora = `${pad(d.getHours())}h${pad(d.getMinutes())}`;
 const nome = C.NOME.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
 document.title = `${nome} • ${C.IDADE} anos`;
 const M = C.MONOGRAMA;
-const img = (src, w) => `<img class="mono" src="${src}" alt="${nome}" style="--mw:${w}px">`;
+const img = (src, w) => `<img class="mono" src="${gh(src)}" alt="${nome}" style="--mw:${w}px">`;
 const nomeHtml = ok(M.ARQUIVO) ? img(M.ARQUIVO, M.LARGURA || 520) : nome;
 const srcPais = ok(M.ARQUIVO_PAIS) ? M.ARQUIVO_PAIS : M.ARQUIVO;
 const nomePaisHtml = ok(srcPais) ? img(srcPais, M.LARGURA_PAIS || 340) : nome;
@@ -268,7 +271,7 @@ const wa = (n, msg) => `https://wa.me/${String(n).replace(/\D/g, '')}?text=${enc
 
 const bg = k => {
   const x = (C.FUNDOS && C.FUNDOS[k]) || {};
-  return `<div class="bg"${ok(x.IMAGEM) ? ` style="background-image:url('${x.IMAGEM}')"` : ''}>${ok(x.VIDEO) ? `<video src="${x.VIDEO}" muted loop playsinline preload="metadata"></video>` : ''}</div>`;
+  return `<div class="bg"${ok(x.IMAGEM) ? ` style="background-image:url('${gh(x.IMAGEM)}')"` : ''}>${ok(x.VIDEO) ? `<video src="${gh(x.VIDEO)}" muted loop playsinline preload="metadata" onerror="this.remove()"></video>` : ''}</div>`;
 };
 const temPais = C.PAIS && C.PAIS.length;
 const temDress = !!C.DRESS_CODE, temPres = ok(C.PRESENTE_TEXTO) || (C.PRESENTE_LISTA && C.PRESENTE_LISTA.length);
@@ -294,7 +297,7 @@ const paginas = [
 
   (C.GALERIA && C.GALERIA.length) ? `<section class="pg">${bg('GALERIA')}
     <h2 class="in">Momentos</h2>
-    <div class="mood in">${C.GALERIA.slice(0, 6).map((g, k) => `<img class="m${k + 1}" src="${g}" alt="${nome}" loading="lazy" onerror="this.style.display='none'">`).join('')}</div></section>` : '',
+    <div class="mood in">${C.GALERIA.slice(0, 6).map((g, k) => `<img class="m${k + 1}" src="${gh(g)}" alt="${nome}" loading="lazy" onerror="this.style.display='none'">`).join('')}</div></section>` : '',
 
   `<section class="pg">${bg('LOCAL')}
     <p class="rot in">Quando</p>
@@ -328,15 +331,15 @@ const pgs = [...document.querySelectorAll('.pg')];
 $('#dots').innerHTML = pgs.map(() => '<i></i>').join('');
 const dots = [...document.querySelectorAll('#dots i')];
 
-/* pétalas rosa caindo na página final */
+/* pétalas rosa caindo na página final (se o arquivo não existir, a pétala some sozinha) */
 const PETALAS = ["petala1.png", "petala2.png"];
 $('#petalas').innerHTML = Array.from({ length: 22 }, (_, k) => {
   const w = 26 + Math.random() * 30;
-  return `<img class="petala" src="${PETALAS[k % 2]}" alt="" style="left:${(Math.random() * 96).toFixed(1)}%;width:${w.toFixed(0)}px;--s:${(Math.random() * 90 - 45) | 0}px;animation-duration:${(8 + Math.random() * 7).toFixed(1)}s;animation-delay:-${(Math.random() * 14).toFixed(1)}s">`;
+  return `<img class="petala" src="${PETALAS[k % 2]}" alt="" onerror="this.remove()" style="left:${(Math.random() * 96).toFixed(1)}%;width:${w.toFixed(0)}px;--s:${(Math.random() * 90 - 45) | 0}px;animation-duration:${(8 + Math.random() * 7).toFixed(1)}s;animation-delay:-${(Math.random() * 14).toFixed(1)}s">`;
 }).join('');
 
 /* ---------- carrossel horizontal ---------- */
-const sVira = ok(C.SOM_VIRADA) ? new Audio(C.SOM_VIRADA) : null;
+const sVira = ok(C.SOM_VIRADA) ? new Audio(gh(C.SOM_VIRADA)) : null;
 const trilho = $('#trilho'), folha = $('#folha'); let atual = -1, busy = false;
 function ir(n, som = true) {
   n = Math.max(0, Math.min(pgs.length - 1, n));
@@ -398,7 +401,7 @@ function conta() {
 conta(); setInterval(conta, 1000);
 
 /* música (YouTube ou MP3): começa no primeiro toque do convidado */
-const audio = $('#audio'), mb = $('#musicBtn'), MUS = ok(C.MUSICA) ? String(C.MUSICA).replace(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/, 'https://cdn.jsdelivr.net/gh/$1/$2@$3/$4') : null;
+const audio = $('#audio'), mb = $('#musicBtn'), MUS = ok(C.MUSICA) ? gh(C.MUSICA) : null;
 const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/); return m ? m[1] : null; };
 const MID = MUS && ytId(MUS);
 let mp = null, mReady = false, pend = false;
