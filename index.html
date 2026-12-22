@@ -4,112 +4,127 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f944b7">
-<title>Maria Antônia • 15 anos</title>
-<meta property="og:title" content="Maria Antônia • 15 anos">
+<title>Maria Antônia • XV Anos</title>
+<meta property="og:title" content="Maria Antônia • XV Anos">
 <meta property="og:description" content="Você recebeu um convite especial. Deslize para abrir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-:root{--bg:#f944b7;--azul:#B81F86;--ouro:#FFFFFF;--texto:#FFFFFF;
-  --fn:'Alex Brush','Brush Script MT',cursive;--ft:'EB Garamond',Georgia,serif;--fx:'Jost',system-ui,sans-serif;--fd:'EB Garamond',Georgia,serif;--fm:'Cormorant Garamond',Georgia,serif}
+:root{--bg:#f944b7;--caixa:#FFF0F8;--texto:#70144E;--dest:#70144E;--idade:#70144E;--btnf:#FFFFFF;--btnt:#70144E;--veu:.45;--po:.5;
+  --fn:'Alex Brush','Brush Script MT',cursive;--ft:'EB Garamond',Georgia,serif;--fx:'Jost',system-ui,sans-serif;--fd:'EB Garamond',Georgia,serif;--fm:'Cinzel',Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--texto);font-family:var(--fx);font-weight:400;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer;color:inherit}
-:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+:focus-visible{outline:2px solid var(--dest);outline-offset:3px}
 [hidden]{display:none!important}
 #deck{position:fixed;inset:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #trilho{display:flex;height:100%;transition:transform .9s cubic-bezier(.65,0,.35,1);will-change:transform}
 .pg{flex:0 0 100%;height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:76px 28px 72px;overflow:hidden}
-.bg{position:absolute;inset:0;background:linear-gradient(160deg,#ff7acb,var(--bg) 70%) center/cover}
+.bg{position:absolute;inset:0;background:linear-gradient(160deg,#ffb3e0,var(--bg) 70%) center/cover}
 .bg video{width:100%;height:100%;object-fit:cover;display:block}
-.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.55),rgba(249,68,183,.85))}
+/* véu rosa suave sobre as fotos (a força vem de CORES.VEU) */
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,232,245,calc(var(--veu)*.6)),rgba(255,205,235,var(--veu)))}
 #p-capa{justify-content:flex-end}
-#p-capa .bg::after{background:linear-gradient(180deg,rgba(255,255,255,0) 30%,rgba(249,68,183,.93) 100%)}
+#p-capa .bg::after{background:linear-gradient(180deg,rgba(255,205,235,0) 35%,rgba(255,205,235,calc(var(--veu)*1.6)) 100%)}
 .pg>*:not(.bg){position:relative;z-index:1}
-.pg h1,.pg h2,.pg p{text-shadow:0 1px 10px rgba(110,10,75,.4)}
+.pg h1,.pg h2,.pg p{text-shadow:0 0 12px rgba(255,255,255,.65)}
 
-/* entrada delicada de todos os textos (fade + subida + desfoque suave) */
 .in{opacity:0;transform:translateY(18px);filter:blur(4px);transition:opacity 1.2s ease var(--d,0s),transform 1.2s ease var(--d,0s),filter 1.2s ease var(--d,0s)}
 .pg.on .in{opacity:1;transform:none;filter:none}
 
 .kicker{font-family:var(--ft);font-style:italic;font-size:1.35rem;line-height:1.4}
-.nomes{font-family:var(--fn);font-weight:400;font-size:clamp(3.4rem,17vw,6.6rem);line-height:1.08;color:var(--ouro)}
+.nomes{font-family:var(--fn);font-weight:400;font-size:clamp(3.4rem,17vw,6.6rem);line-height:1.08;color:var(--dest)}
 h2{font-family:var(--ft);font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.15}
-.rot{font-size:.95rem;color:var(--ouro);letter-spacing:.02em}
+.rot{font-size:.95rem;color:var(--dest);letter-spacing:.02em;font-weight:500}
 .grande{font-family:var(--ft);font-size:clamp(1.6rem,6vw,2.3rem)}
-.convite{font-family:var(--fm);font-weight:400;font-style:normal;font-size:clamp(1.4rem,5.4vw,1.85rem);line-height:1.4;letter-spacing:.02em}
-.data{font-family:var(--fd);font-weight:400;font-size:clamp(1.5rem,5.6vw,2.1rem);letter-spacing:.02em;font-variant-numeric:lining-nums}
-.idade{font-family:var(--fm);font-weight:400;font-size:clamp(2.2rem,10vw,3.4rem);color:var(--idade,var(--ouro));letter-spacing:.08em;line-height:1;text-transform:uppercase;font-weight:500}
-.mood{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:6px;width:min(100%,420px,calc(60vh*5/6));aspect-ratio:5/6}
-.mood img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;border:3px solid #FFF6F7;box-shadow:0 8px 20px rgba(0,0,0,.4);background:rgba(255,255,255,.08)}
-.mood .m1{grid-area:1/1/4/4;transform:rotate(-2deg)}
-.mood .m2{grid-area:1/4/3/7;transform:rotate(2deg)}
-.mood .m3{grid-area:3/4/6/7;transform:rotate(-1.5deg)}
-.mood .m4{grid-area:4/1/7/4;transform:rotate(1.5deg)}
-.mood .m5{grid-area:6/4/7/7;transform:rotate(1deg)}
-.mood .m6{grid-area:3/3/5/5;transform:rotate(-4deg);z-index:2;border-width:4px;box-shadow:0 10px 26px rgba(0,0,0,.55)}
-.fio{width:56px;height:1px;background:var(--ouro)}
+.convite{font-family:var(--fm);font-size:clamp(1.4rem,5.4vw,1.85rem);line-height:1.4;letter-spacing:.02em}
+.data{font-family:var(--fd);font-size:clamp(1.5rem,5.6vw,2.1rem);letter-spacing:.02em;font-variant-numeric:lining-nums}
+.idade{font-family:var(--fm);font-size:clamp(2.2rem,10vw,3.4rem);color:var(--idade);letter-spacing:.08em;line-height:1;text-transform:uppercase;font-weight:500}
+.fio{width:56px;height:1px;background:var(--dest)}
 .pais{display:flex;gap:36px;justify-content:center;flex-wrap:wrap}
 .pais div{font-family:var(--ft);font-size:1.2rem;line-height:1.5}
-.pais small{display:block;font-family:var(--fx);font-size:.9rem;color:var(--ouro);margin-bottom:4px}
-.aviso{max-width:340px;font-size:.92rem;opacity:.8}
+.aviso{max-width:340px;font-size:.92rem}
 .cont{display:flex;gap:10px;justify-content:center}
-.cont div{min-width:70px;padding:12px 6px;border:1px solid rgba(255,255,255,.75);border-radius:18px;background:rgba(255,255,255,.06)}
+.cont div{min-width:70px;padding:12px 6px;border:1px solid rgba(112,20,78,.6);border-radius:18px;background:rgba(255,255,255,.4)}
 .cont b{display:block;font-family:var(--fd);font-size:1.8rem;font-weight:500;line-height:1.2;font-variant-numeric:lining-nums}
-.cont span{font-size:.8rem;opacity:.8}
+.cont span{font-size:.8rem}
 
-/* botões com respiração suave em loop */
-.btn{display:inline-block;text-decoration:none;border:0;border-radius:980px;padding:13px 30px;font-weight:400;font-size:.98rem;background:rgba(255,255,255,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+/* MOODBOARD — fotos soltas, levemente inclinadas e sobrepostas; toque para ampliar */
+.mood{position:relative;width:min(100%,420px,calc(62vh*4/5));aspect-ratio:4/5}
+.mf{position:absolute;padding:4px 4px 14px;border:0;background:#fff;box-shadow:0 8px 18px rgba(112,20,78,.35);transform:rotate(var(--r,0deg));transition:transform .25s,box-shadow .25s}
+.mf img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.mf::before{content:"";position:absolute;top:-8px;left:50%;width:44px;height:15px;margin-left:-22px;background:rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(112,20,78,.2);transform:rotate(-3deg)}
+.mf:nth-child(even)::before{transform:rotate(3deg)}
+.mf:hover,.mf:active{transform:rotate(0deg) scale(1.05);z-index:9;box-shadow:0 14px 28px rgba(112,20,78,.45)}
+.m1{left:2%;top:2%;width:46%;height:36%;--r:-3deg}
+.m2{left:52%;top:0;width:44%;height:28%;--r:2.5deg;z-index:2}
+.m3{left:50%;top:27%;width:46%;height:38%;--r:-2deg;z-index:3}
+.m4{left:4%;top:36%;width:42%;height:33%;--r:2deg;z-index:2}
+.m5{left:8%;top:69%;width:40%;height:29%;--r:-2.5deg}
+.m6{left:52%;top:66%;width:42%;height:32%;--r:3deg;z-index:2}
+.mood-dica{font-size:.8rem;letter-spacing:.08em}
+
+#lb{position:fixed;inset:0;z-index:60;background:rgba(60,8,42,.93);display:none;align-items:center;justify-content:center;padding:56px 12px}
+#lb.on{display:flex}
+#lbImg{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;user-select:none;-webkit-user-select:none}
+#lb button{position:absolute;color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:50%;width:44px;height:44px;font-size:1.9rem;line-height:1;display:grid;place-items:center}
+#lbX{top:calc(10px + env(safe-area-inset-top,0px));right:12px}
+#lbP{left:8px;top:50%;margin-top:-22px}
+#lbN{right:8px;top:50%;margin-top:-22px}
+#lbC{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;color:#fff;font-size:.85rem;letter-spacing:.2em;pointer-events:none}
+
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:980px;padding:13px 30px;font-weight:500;font-size:.98rem;color:var(--btnt);background:rgba(255,255,255,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   transition:background .2s;animation:respira 3.6s ease-in-out 1.8s infinite}
 .btn.in{transition:opacity 1.2s ease var(--d,0s),transform 1.2s ease var(--d,0s),filter 1.2s ease var(--d,0s),background .2s}
-.btn:hover{background:rgba(255,255,255,.26);animation-play-state:paused}
-.btn.ouro{background:var(--ouro);color:#3E1722;font-weight:500}
+.btn:hover{background:rgba(255,255,255,.8);animation-play-state:paused}
+.btn.ouro{background:var(--btnf)}
 .btn.ouro:hover{background:#FFE6F5}
-@keyframes respira{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(249,68,183,0)}50%{transform:scale(1.05);box-shadow:0 0 18px 2px rgba(249,68,183,.5)}}
+@keyframes respira{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{transform:scale(1.05);box-shadow:0 0 18px 2px rgba(255,255,255,.7)}}
 
 #dots{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:10px;z-index:20}
-#dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s}
-#dots i.on{background:var(--ouro);transform:scale(1.5)}
-#musicBtn{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:30;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,241,243,.75);background:rgba(0,0,0,.22);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;place-items:center;font-size:1.1rem}
+#dots i{width:6px;height:6px;border-radius:50%;background:rgba(112,20,78,.3);transition:.3s}
+#dots i.on{background:var(--dest);transform:scale(1.5)}
+#musicBtn{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:30;width:42px;height:42px;border-radius:50%;border:1px solid var(--texto);background:rgba(255,255,255,.6);color:var(--texto);display:none;place-items:center;font-size:1.1rem}
 #musicBtn.ativo{display:grid}
 #musicBtn.tocando{animation:giro 6s linear infinite}
 @keyframes giro{to{transform:rotate(360deg)}}
 
-#modal{position:fixed;inset:0;z-index:50;background:rgba(120,10,80,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+#modal{position:fixed;inset:0;z-index:50;background:rgba(112,20,78,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
 #modal.on{display:flex}
-.caixa{width:min(380px,100%);max-height:92svh;overflow:auto;background:var(--azul);border:1px solid rgba(255,255,255,.75);border-radius:28px;padding:32px 24px;text-align:center;display:grid;gap:14px}
+.caixa{width:min(380px,100%);max-height:92svh;overflow:auto;background:var(--caixa);color:var(--texto);border:1px solid rgba(112,20,78,.35);border-radius:28px;padding:32px 24px;text-align:center;display:grid;gap:14px}
 #modal.on .caixa{animation:pop .5s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(14px)}}
 .caixa label{display:grid;gap:6px;text-align:left;font-size:.9rem}
-.caixa input{font:inherit;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:var(--texto)}
-.caixa .btn{width:100%}
-.caixa p{font-size:.95rem;opacity:.88;line-height:1.5}
-.caixa .rot{opacity:1}
+.caixa input{font:inherit;padding:13px 16px;border-radius:14px;border:1px solid rgba(112,20,78,.35);background:#fff;color:var(--texto)}
+.caixa .btn{width:100%;background:rgba(112,20,78,.1)}
+.caixa .btn.ouro{background:var(--dest);color:#fff}
+.caixa p{font-size:.95rem;line-height:1.5}
 
-/* cantinho pequeno que "tenta virar" a página */
-#canto{position:fixed;right:0;bottom:0;z-index:25;width:92px;height:92px;border:0;background:none;transform-origin:100% 100%;filter:drop-shadow(-2px -2px 5px rgba(0,0,0,.4));animation:dobra 6s ease-in-out infinite}
+#canto{position:fixed;right:0;bottom:0;z-index:25;width:92px;height:92px;border:0;background:none;transform-origin:100% 100%;filter:drop-shadow(-2px -2px 5px rgba(0,0,0,.3));animation:dobra 6s ease-in-out infinite}
 @keyframes dobra{0%,72%,100%{transform:scale(1)}80%{transform:scale(1.25)}88%{transform:scale(1.04)}95%{transform:scale(1.16)}}
-.mono{display:block;margin:0 auto;width:min(var(--mw,340px),92vw);height:auto;max-height:46vh;object-fit:contain}
 #canto::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#9A1870,#C0238F);clip-path:polygon(100% 0,100% 100%,0 100%)}
 #canto::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#FFF6F7,#F1D3DA);clip-path:polygon(0 0,100% 0,0 100%)}
-#canto span{position:absolute;z-index:1;left:32%;top:32%;transform:translate(-50%,-50%) rotate(-45deg);white-space:nowrap;font-family:var(--ft);font-style:italic;font-size:.68rem;color:#7A3F4C}
+#canto span{position:absolute;z-index:1;left:32%;top:32%;transform:translate(-50%,-50%) rotate(-45deg);white-space:nowrap;font-family:var(--ft);font-style:italic;font-size:.68rem;color:#70144E}
 
-/* página virando de verdade */
+/* monograma: a imagem vira uma "máscara" pintada com a cor de destaque */
+.mono{display:block;margin:0 auto;width:min(var(--mw,340px),92vw);background:var(--dest);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.mono img{display:block;width:100%;height:auto;max-height:46vh;visibility:hidden}
+.mono.orig{background:none;-webkit-mask:none;mask:none}.mono.orig img{visibility:visible;object-fit:contain}
+
 #folha{position:fixed;inset:0;z-index:40;perspective:1800px;pointer-events:none;display:none;overflow:hidden}
 #folha .f{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;animation:vira 1.1s cubic-bezier(.6,0,.3,1) forwards}
 #folha .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 #folha .verso{transform:rotateY(180deg);background:linear-gradient(90deg,#F1D3DA,#FFF6F7)}
 #folha .pg{width:100%;height:100%;flex:none}
-#folha .sombra{position:absolute;inset:0;z-index:5;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.55));opacity:0;animation:somb 1.1s forwards}
+#folha .sombra{position:absolute;inset:0;z-index:5;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.4));opacity:0;animation:somb 1.1s forwards}
 @keyframes vira{to{transform:rotateY(-180deg)}}
 @keyframes somb{to{opacity:1}}
 
-/* pétalas rosa da página final */
+/* pétalas translúcidas */
 #petalas{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.petala{position:absolute;top:0;opacity:.95;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));animation:cai 10s linear infinite;animation-play-state:paused}
+.petala{position:absolute;top:0;opacity:var(--po);animation:cai 10s linear infinite;animation-play-state:paused}
 .pg.on .petala{animation-play-state:running}
 @keyframes cai{0%{transform:translate3d(0,-12vh,0) rotate(0)}50%{transform:translate3d(var(--s),50vh,0) rotate(200deg)}100%{transform:translate3d(0,112vh,0) rotate(400deg)}}
-
 </style>
 </head>
 <body>
@@ -119,139 +134,135 @@ h2{font-family:var(--ft);font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem);line
 <nav id="dots" aria-hidden="true"></nav>
 <button id="musicBtn" aria-label="Ligar ou desligar a música">♫</button>
 <div id="modal" role="dialog" aria-modal="true"><div class="caixa" id="caixa"></div></div>
+<div id="lb" role="dialog" aria-modal="true"><span id="lbC"></span><button id="lbX" type="button" aria-label="Fechar">×</button><button id="lbP" type="button" aria-label="Anterior">‹</button><img id="lbImg" alt=""><button id="lbN" type="button" aria-label="Próxima">›</button></div>
 <audio id="audio" loop preload="none"></audio>
 
 <script>
-/* ==========================================================================
-   CONFIGURAÇÕES — EDITE SOMENTE ESTE BLOCO
-   TROQUE OS TEXTOS "COLE ... AQUI" PELOS SEUS DADOS (APAGUE O TEXTO PARA ESCONDER)
-   Imagens, vídeos e sons: link da internet OU nome do arquivo na mesma pasta.
-   ========================================================================== */
+/* ╔══════════════════════════════════════════════════════════════════════╗
+   ║  CONFIGURAÇÕES — SÓ MEXA AQUI, ENTRE ASPAS "…"                      ║
+   ║  • "" (vazio) = esconder / não usar                                  ║
+   ║  • Foto ou vídeo: nome do arquivo (ex.: "foto1186.jpg") ou link      ║
+   ║    inteiro. Se estiver numa pasta: "fotos/foto1208.jpeg"             ║
+   ║  • Cores no formato "#RRGGBB"                                        ║
+   ╚══════════════════════════════════════════════════════════════════════╝ */
 const CONFIG = {
 
-  /* DEBUTANTE */
-  NOME: "MARIA ANTÔNIA",
-  NOME_COMPLETO: "Maria Antônia Scipião Leandro",
-  IDADE: "15",
-  IDADE_TEXTO: "XV Anos",   /* TEXTO DA CAPA. EX.: "15 Anos" OU "XV Anos" */
+  /* ───────────── 1. DEBUTANTE ───────────── */
+  NOME:          "MARIA ANTÔNIA",                  // nome que aparece na capa e nas mensagens
+  NOME_COMPLETO: "Maria Antônia Scipião Leandro",  // aparece pequeno abaixo do nome ("" para esconder)
+  IDADE_TEXTO:   "XV Anos",                        // texto grande da capa: "XV Anos" ou "15 Anos"
+  IDADE:         "15",                             // número (usado no título da aba do navegador)
 
-  /* MONOGRAMA (PNG COM FUNDO TRANSPARENTE, IDEAL 1000 A 1200px DE LARGURA, SEM MARGEM SOBRANDO)
-     LARGURA = TAMANHO EM px. AUMENTE PARA CRESCER (NO CELULAR NUNCA PASSA DE 92% DA TELA)
-     CAPA: ARQUIVO / LARGURA | PÁGINA DOS PAIS: ARQUIVO_PAIS / LARGURA_PAIS | PÁGINA FINAL: ARQUIVO_FINAL / LARGURA_FINAL
-     SE ARQUIVO_PAIS OU ARQUIVO_FINAL NÃO FOREM PREENCHIDOS, USA O MONOGRAMA DA CAPA.
-     PARA ESCONDER O MONOGRAMA NA PÁGINA FINAL, COLOQUE LARGURA_FINAL: 0 */
+  /* ───────────── 2. FESTA ───────────── */
+  DATA_HORA:       "2027-01-30T19:00:00-03:00",    // ano-mês-diaTHH:MM:SS
+  LOCAL_NOME:      "Carnaubeiras Garden",
+  LOCAL_ENDERECO:  "Pedro Ribeiro / Sítio Buia (Zona Rural), Russas - CE, CEP 62900-000",
+  LINK_MAPS:       "",                             // link do Google Maps ("" = gera pela busca do endereço)
+  AVISO_CHEGADA:   "",                             // ex.: "Chegue 30 minutos antes"
+
+  /* ───────────── 3. FOTOS E VÍDEOS ───────────── */
+  FOTOS: {
+    CAPA_FOTO:      "foto1186.jpg",                // página 1 – capa
+    CAPA_VIDEO:     "fotos/MAVIDEO.mp4",           //   (vídeo opcional por cima da foto)
+    DATA_FOTO:      "foto1186.jpg",                // página "Salve a data"
+    GALERIA_FUNDO:  "foto1266.jpg",                // fundo da página "Momentos"
+    LOCAL_FOTO:     "fotos/foto1208.JPG.jpeg",     // página "Quando e onde"
+    DETALHES_FOTO:  "foto1266.jpg",                // página "Detalhes importantes"
+    FINAL_FOTO:     "foto1259.jpg",                // última página
+    FINAL_VIDEO:    "fotos/MAVIDEO02.mp4",         //   (vídeo opcional da última página)
+    PAIS_FOTO:      "foto1202.jpg"                 // só aparece se houver nomes em PAIS (seção 9)
+  },
+
+  /* Moodboard da página "Momentos": até 6 fotos. Toque na foto = abre grande. */
+  GALERIA: ["foto1296.jpg", "foto1202.jpg", "foto1301.jpg", "fotos/foto1208.JPG.jpeg", "foto1266.jpg", "foto1259.jpg"],
+
+  /* Nome em imagem (PNG com fundo transparente). "" = usa o nome escrito. */
   MONOGRAMA: {
-    ARQUIVO: "",       LARGURA: 420,
-    ARQUIVO_PAIS: "",       LARGURA_PAIS: 180,
-    ARQUIVO_FINAL: "",          LARGURA_FINAL: 250
+    ARQUIVO: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/fotos/Artguru_BackgroundRemove_Texto_em_branco_fundo_rosa_0449e6a2.png?raw=true",
+    LARGURA: 420,                                  // tamanho em px
+    PINTAR_COM_COR_DE_DESTAQUE: true               // true = pinta o desenho com a cor DESTAQUE; false = mantém as cores originais
   },
 
+  /* ───────────── 4. CORES ───────────── */
+  CORES: {
+    FUNDO:    "#f944b7",   // rosa do convite
+    TEXTO:    "#70144E",   // cor de todos os textos
+    DESTAQUE: "#70144E",   // nome, títulos pequenos, linhas e bolinhas
+    IDADE:    "#70144E",   // "XV Anos" da capa
+    BOTAO_FUNDO: "#FFFFFF",// fundo dos botões principais
+    BOTAO_TEXTO: "#70144E",// letra dos botões
+    CAIXA:    "#FFF0F8",   // fundo das janelinhas (dress code, presentes, confirmar)
+    VEU:      0.45         // força do rosa sobre as fotos: 0 = foto pura | 0.45 = suave | 1 = rosa forte
+  },
 
-  /* FONTES — TROQUE PELO NOME EXATO DE QUALQUER FONTE DO GOOGLE FONTS
-     OU COLOQUE O ARQUIVO (.ttf, .woff, .woff2) NA MESMA PASTA E ESCREVA O NOME EM ARQUIVO
-     SCRIPT = NOME EM CURSIVA | TITULO = TÍTULOS E FRASES | TEXTO = TEXTOS MENORES E BOTÕES
-     DATA = DATA ESCRITA E NÚMEROS DA CONTAGEM (PÁGINAS "SALVE A DATA" E "QUANDO")
-     DESTAQUE = "15 ANOS" DA CAPA E FRASE "CONVIDO VOCÊ..." DA PÁGINA DOS PAIS */
+  /* ───────────── 5. FONTES (nome exato do Google Fonts) ───────────── */
   FONTES: {
-    SCRIPT: { FAMILIA: "Alex Brush",          ARQUIVO: "" },
-    TITULO: { FAMILIA: "EB Garamond",         ARQUIVO: "" },
-    TEXTO:  { FAMILIA: "Jost",                ARQUIVO: "" },
-    DATA:   { FAMILIA: "EB Garamond",         ARQUIVO: "" },
-    DESTAQUE: { FAMILIA: "Cinzel",            ARQUIVO: "" }
+    SCRIPT:   "Alex Brush",    // nome manuscrito
+    TITULO:   "EB Garamond",   // títulos e frases
+    TEXTO:    "Jost",          // textos pequenos e botões
+    DATA:     "EB Garamond",   // data e contagem
+    DESTAQUE: "Cinzel"         // "XV Anos" da capa
   },
 
+  /* ───────────── 6. TEXTOS DAS PÁGINAS ───────────── */
+  TEXTOS: {
+    CAPA_TOPO:       "Uma nova fase da minha vida<br>está para chegar…",
+    SAVE_TITULO:     "Salve a data",
+    GALERIA_TITULO:  "Momentos",
+    DETALHES_TITULO: "Detalhes importantes",
+    FINAL_TITULO:    "Contamos com você",
+    FINAL_FRASE:     "Sua presença fará esta noite<br>ainda mais especial.",
+    AGRADECIMENTO:   "Sua presença está confirmada e fará esta noite ainda mais especial.<br>Mal posso esperar para celebrar com você."
+  },
 
-  /* DATA E HORA (AAAA-MM-DDTHH:MM:SS) — EXEMPLO, TROQUE PELA DATA REAL */
-  DATA_HORA: "2027-01-30T19:00:00-03:00",
-
-  /* LOCAL */
-  LOCAL_NOME: "Carnaubeiras Garden",
-  LOCAL_ENDERECO: "Pedro Ribeiro / Sítio Buia (Zona Rural), Russas - CE, CEP 62900-000",
-  LINK_MAPS: "",      /* SE NÃO COLAR, O MAPA É GERADO PELO ENDEREÇO */
-  AVISO_CHEGADA: "",
-
-  /* DRESS CODE (JANELA NA PÁGINA "DETALHES") — TEXTO DE EXEMPLO, TROQUE */
-  DRESS_CODE: "TRAJE ESPORTE FINO",
-  DRESS_DETALHE: "Sugerimos roupas confortáveis para dançar.",
-
-  /* SUGESTÕES DE PRESENTE (JANELA NA PÁGINA "DETALHES") — TEXTO DE EXEMPLO, TROQUE */
+  /* ───────────── 7. INFORMAÇÕES PARA OS CONVIDADOS ───────────── */
+  DRESS_CODE:     "Traje esporte fino",
+  DRESS_DETALHE:  "Sugerimos roupas confortáveis para dançar.",
   PRESENTE_TEXTO: "Sua presença é o nosso maior presente! Mas, se quiser nos presentear, aqui vão algumas sugestões:",
   PRESENTE_LISTA: ["Vale presente", "Lembrança carinhosa"],
-  PIX: "",
-  LISTA_LINK: "",
+  PIX:            "",        // chave Pix ("" = esconder o botão de copiar)
+  LISTA_LINK:     "",        // link de lista de presentes ("" = esconder)
 
-  /* MÚSICA (LINK DO YOUTUBE OU ARQUIVO MP3) — COMEÇA NO PRIMEIRO TOQUE DO CONVIDADO
-     LINKS DO GITHUB (github.com/.../blob/...) SÃO CONVERTIDOS AUTOMATICAMENTE PARA LINK DIRETO */
-  MUSICA: "",
-  SOM_VIRADA: "COLE O MP3 DO SOM DE VIRAR A PÁGINA AQUI (OPCIONAL)",
-
-  /* PAIS (APAGUE OS NOMES, DEIXANDO [], PARA ESCONDER A PÁGINA) */
-  PAIS: [],
-
-  /* FUNDOS DE CADA PÁGINA: IMAGEM E/OU VÍDEO MP4 (TOCA MUDO EM LOOP)
-     Cada fundo aceita UMA imagem (um link só entre aspas). */
-  FUNDOS: {
-    CAPA:  { IMAGEM: "foto1186.jpg", VIDEO: "fotos/MAVIDEO.mp4" },
-    PAIS:  { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1202.jpg?raw=true", VIDEO: "" },
-    DATA:  { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1186.jpg?raw=true", VIDEO: "" },
-    GALERIA: { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1266.jpg?raw=true", VIDEO: "" },
-    LOCAL: { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/fotos/foto1208.JPG.jpeg?raw=true", VIDEO: "" },
-    DETALHES: { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1266.jpg?raw=true", VIDEO: "" },
-    FINAL: { IMAGEM: "foto1259.jpg", VIDEO: "fotos/MAVIDEO02.mp4" }
-  },
-
-  /* FOTOS DA PÁGINA "MOMENTOS" (APAGUE OS NOMES, DEIXANDO [], PARA ESCONDER A PÁGINA) */
-  GALERIA: ["foto1296.jpg", "foto1202.jpg", "foto1301.jpg", "fotos/foto1208.JPG.jpeg", "foto1266.jpg", "foto1259.jpg"],   /* MOODBOARD: ATÉ 6 FOTOS */
-
-
-  /* CONFIRMAÇÃO DE PRESENÇA */
+  /* ───────────── 8. CONFIRMAÇÃO DE PRESENÇA ───────────── */
   RSVP: {
-    WHATSAPP: "COLE O NÚMERO DO WHATSAPP AQUI",    /* EX: 55619986024829 */
-    WEBHOOK_URL: "COLE LINK DO GOOGLE SHEETS AQUI (OPCIONAL)",
+    WHATSAPP:       "",      // número que recebe: 55 + DDD + número (ex.: 5588999999999)
+    WEBHOOK_URL:    "",      // link do Google Sheets (opcional)
     PEDIR_TELEFONE: true,
-    PRAZO: "COLE A DATA LIMITE AQUI"               /* EX: 30/11 */
+    PRAZO:          ""       // ex.: "15/01" ("" = não mostrar)
   },
 
-  /* TEXTOS */
-  TEXTOS: {
-    CAPA_TOPO: "Uma nova fase da minha vida<br>está para chegar…",
-    PAIS_TITULO: "Debaixo da benção<br>dos meus pais",
-    PAIS_FRASE: "Convido você para celebrar<br>meus 15 anos",
-    SAVE_TITULO: "Salve a data",
-    DETALHES_TITULO: "Detalhes importantes",
-    FINAL_TITULO: "Contamos com você",
-    FINAL_FRASE: "Sua presença fará esta noite<br>ainda mais especial.",
-    AGRADECIMENTO: "Sua presença está confirmada e fará esta noite ainda mais especial.<br>Mal posso esperar para celebrar com você."
+  /* ───────────── 9. MÚSICA E EFEITOS ───────────── */
+  MUSICA:     "",            // link do YouTube ou arquivo .mp3 (toca no primeiro toque)
+  SOM_VIRADA: "",            // som de virar página (opcional, .mp3)
+  PETALAS: {
+    QUANTIDADE:   16,        // quantas pétalas caem na última página
+    TRANSPARENCIA: 0.5       // 1 = opaca | 0.5 = translúcida | 0.2 = quase invisível
   },
-
-  /* CORES — OURO = COR PRINCIPAL DO CONVITE (nomes, títulos pequenos, botões, linhas, bolinhas) */
-  CORES: { FUNDO: "#f944b7", AZUL: "#B81F86", OURO: "#FFFFFF", TEXTO: "#FFFFFF", IDADE: "#FFFFFF" }
+  PAIS: []                   // nomes dos pais ex.: ["Nome 1", "Nome 2"] (vazio = página escondida)
 };
-/* ======================== FIM DAS CONFIGURAÇÕES ======================== */
+/* ═════════════════════ FIM DAS CONFIGURAÇÕES — NÃO MEXA DAQUI PARA BAIXO ═════════════════════ */
 
 
-const C = CONFIG, T = C.TEXTOS, R = C.RSVP, $ = s => document.querySelector(s), enc = encodeURIComponent;
+const C = CONFIG, T = C.TEXTOS, R = C.RSVP, F = C.FOTOS, $ = s => document.querySelector(s), enc = encodeURIComponent;
 const ok = v => !!v && !/AQUI/i.test(v);
-/* links do GitHub (github.com/.../blob/...) viram links diretos que abrem no celular */
+/* links do GitHub (github.com/.../blob/...) viram links diretos */
 const gh = u => String(u || '').replace(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/([^?#]+)(?:[?#].*)?$/i, 'https://raw.githubusercontent.com/$1/$2/$3/$4');
-/* fontes configuráveis */
-const pesos = { 'Cormorant Garamond': ':ital,wght@0,400;0,500;0,600;1,400', 'Jost': ':wght@300;400;500', 'Playfair Display': ':wght@400;500', 'EB Garamond': ':ital,wght@0,400;0,500;0,600;1,400', 'Cinzel': ':wght@400;500;600' };
-const fam = [], ff = [];
-Object.values(C.FONTES).forEach(v => {
-  if (ok(v.ARQUIVO)) ff.push(`@font-face{font-family:'${v.FAMILIA}';src:url('${v.ARQUIVO}');font-display:swap}`);
-  else fam.push('family=' + enc(v.FAMILIA).replace(/%20/g, '+') + (pesos[v.FAMILIA] || ''));
-});
-if (ff.length) document.head.insertAdjacentHTML('beforeend', `<style>${ff.join('')}</style>`);
-if (fam.length) document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fam.join('&')}&display=swap">`);
-const root = document.documentElement.style;
-root.setProperty('--fn', `'${C.FONTES.SCRIPT.FAMILIA}','Brush Script MT',cursive`);
-root.setProperty('--ft', `'${C.FONTES.TITULO.FAMILIA}',Georgia,serif`);
-root.setProperty('--fx', `'${C.FONTES.TEXTO.FAMILIA}',system-ui,sans-serif`);
-root.setProperty('--fd', `'${C.FONTES.DATA.FAMILIA}',Georgia,serif`);
-root.setProperty('--fm', `'${C.FONTES.DESTAQUE.FAMILIA}',Georgia,serif`);
-root.setProperty('--bg', C.CORES.FUNDO); root.setProperty('--azul', C.CORES.AZUL);
-root.setProperty('--idade', C.CORES.IDADE || C.CORES.OURO); root.setProperty('--ouro', C.CORES.OURO); root.setProperty('--texto', C.CORES.TEXTO);
 
+/* fontes */
+const pesos = { 'Cormorant Garamond': ':ital,wght@0,400;0,500;0,600;1,400', 'Jost': ':wght@300;400;500', 'Playfair Display': ':wght@400;500', 'EB Garamond': ':ital,wght@0,400;0,500;0,600;1,400', 'Cinzel': ':wght@400;500;600' };
+const fam = [...new Set(Object.values(C.FONTES))].map(n => 'family=' + enc(n).replace(/%20/g, '+') + (pesos[n] || ''));
+document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fam.join('&')}&display=swap">`);
+const root = document.documentElement.style, CR = C.CORES;
+root.setProperty('--fn', `'${C.FONTES.SCRIPT}','Brush Script MT',cursive`);
+root.setProperty('--ft', `'${C.FONTES.TITULO}',Georgia,serif`);
+root.setProperty('--fx', `'${C.FONTES.TEXTO}',system-ui,sans-serif`);
+root.setProperty('--fd', `'${C.FONTES.DATA}',Georgia,serif`);
+root.setProperty('--fm', `'${C.FONTES.DESTAQUE}',Georgia,serif`);
+root.setProperty('--bg', CR.FUNDO); root.setProperty('--texto', CR.TEXTO); root.setProperty('--dest', CR.DESTAQUE);
+root.setProperty('--idade', CR.IDADE || CR.DESTAQUE); root.setProperty('--btnf', CR.BOTAO_FUNDO); root.setProperty('--btnt', CR.BOTAO_TEXTO);
+root.setProperty('--caixa', CR.CAIXA); root.setProperty('--veu', CR.VEU); root.setProperty('--po', C.PETALAS.TRANSPARENCIA);
+
+/* data */
 const d = new Date(C.DATA_HORA), pad = n => String(n).padStart(2, '0');
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const f = o => new Intl.DateTimeFormat('pt-BR', o).format(d);
@@ -259,46 +270,49 @@ const dia = pad(d.getDate()), mes = cap(f({ month: 'long' })), ano = d.getFullYe
 const hora = `${pad(d.getHours())}h${pad(d.getMinutes())}`;
 const nome = C.NOME.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
 document.title = `${nome} • ${C.IDADE} anos`;
+
+/* monograma */
 const M = C.MONOGRAMA;
-const img = (src, w) => `<img class="mono" src="${gh(src)}" alt="${nome}" style="--mw:${w}px">`;
-const nomeHtml = ok(M.ARQUIVO) ? img(M.ARQUIVO, M.LARGURA || 520) : nome;
-const srcPais = ok(M.ARQUIVO_PAIS) ? M.ARQUIVO_PAIS : M.ARQUIVO;
-const nomePaisHtml = ok(srcPais) ? img(srcPais, M.LARGURA_PAIS || 340) : nome;
-const srcFinal = ok(M.ARQUIVO_FINAL) ? M.ARQUIVO_FINAL : M.ARQUIVO;
-const monoFinal = ok(srcFinal) && M.LARGURA_FINAL !== 0 ? img(srcFinal, M.LARGURA_FINAL || 300).replace('class="mono"', 'class="mono in"') : '';
+const nomeHtml = ok(M.ARQUIVO)
+  ? (src => `<div class="mono${M.PINTAR_COM_COR_DE_DESTAQUE === false ? ' orig' : ''}" role="img" aria-label="${nome}" style="--mw:${M.LARGURA || 420}px;--m:url('${src}')"><img src="${src}" alt=""></div>`)(gh(M.ARQUIVO))
+  : nome;
 
 const mapa = ok(C.LINK_MAPS) ? C.LINK_MAPS : 'https://www.google.com/maps/search/?api=1&query=' + enc(C.LOCAL_NOME + ' ' + C.LOCAL_ENDERECO);
 const wa = (n, msg) => `https://wa.me/${String(n).replace(/\D/g, '')}?text=${enc(msg)}`;
 
+/* fundos de cada página */
+const FU = { CAPA: [F.CAPA_FOTO, F.CAPA_VIDEO], PAIS: [F.PAIS_FOTO], DATA: [F.DATA_FOTO], GALERIA: [F.GALERIA_FUNDO], LOCAL: [F.LOCAL_FOTO], DETALHES: [F.DETALHES_FOTO], FINAL: [F.FINAL_FOTO, F.FINAL_VIDEO] };
 const bg = k => {
-  const x = (C.FUNDOS && C.FUNDOS[k]) || {};
-  return `<div class="bg"${ok(x.IMAGEM) ? ` style="background-image:url('${gh(x.IMAGEM)}')"` : ''}>${ok(x.VIDEO) ? `<video src="${gh(x.VIDEO)}" muted loop playsinline preload="metadata" onerror="this.remove()"></video>` : ''}</div>`;
+  const [im, vi] = FU[k] || [];
+  return `<div class="bg"${ok(im) ? ` style="background-image:url('${gh(im)}')"` : ''}>${ok(vi) ? `<video src="${gh(vi)}" muted loop playsinline preload="metadata" onerror="this.remove()"></video>` : ''}</div>`;
 };
 const temPais = C.PAIS && C.PAIS.length;
-const temDress = !!C.DRESS_CODE, temPres = ok(C.PRESENTE_TEXTO) || (C.PRESENTE_LISTA && C.PRESENTE_LISTA.length);
+const temDress = ok(C.DRESS_CODE), temPres = ok(C.PRESENTE_TEXTO) || (C.PRESENTE_LISTA && C.PRESENTE_LISTA.length);
+const fotosG = (C.GALERIA || []).filter(ok).slice(0, 6).map(gh);
 
 const paginas = [
   `<section class="pg" id="p-capa">${bg('CAPA')}
     <p class="kicker in">${T.CAPA_TOPO}</p>
     <h1 class="nomes in">${nomeHtml}</h1>
-    ${C.NOME_COMPLETO ? `<p class="rot in">${C.NOME_COMPLETO}</p>` : ''}
+    ${ok(C.NOME_COMPLETO) ? `<p class="rot in">${C.NOME_COMPLETO}</p>` : ''}
     <p class="idade in">${C.IDADE_TEXTO || C.IDADE + ' anos'}</p></section>`,
 
   temPais ? `<section class="pg">${bg('PAIS')}
-    <h2 class="in">${T.PAIS_TITULO}</h2>
+    <h2 class="in">Debaixo da benção<br>dos meus pais</h2>
     <div class="pais in"><div>${C.PAIS.join('<br>')}</div></div>
     <div class="fio in"></div>
-    <p class="convite in">${T.PAIS_FRASE}</p>
-    <div class="nomes in" style="font-size:clamp(2.6rem,13vw,4.6rem)">${nomePaisHtml}</div></section>` : '',
+    <p class="convite in">Convido você para celebrar<br>meus ${C.IDADE} anos</p>
+    <div class="nomes in" style="font-size:clamp(2.6rem,13vw,4.6rem)">${nome}</div></section>` : '',
 
   `<section class="pg">${bg('DATA')}
     <h2 class="in">${T.SAVE_TITULO}</h2>
     <p class="data in">${dia} ${mes} · ${ano}</p>
     <div class="cont in" id="cont"></div></section>`,
 
-  (C.GALERIA && C.GALERIA.length) ? `<section class="pg">${bg('GALERIA')}
-    <h2 class="in">Momentos</h2>
-    <div class="mood in">${C.GALERIA.slice(0, 6).map((g, k) => `<img class="m${k + 1}" src="${gh(g)}" alt="${nome}" onerror="this.style.display='none'">`).join('')}</div></section>` : '',
+  fotosG.length ? `<section class="pg">${bg('GALERIA')}
+    <h2 class="in">${T.GALERIA_TITULO}</h2>
+    <div class="mood in">${fotosG.map((g, k) => `<button class="mf m${k + 1}" type="button" data-i="${k}" aria-label="Ampliar foto ${k + 1}"><img src="${g}" alt="${nome}" onerror="this.closest('.mf').style.display='none'"></button>`).join('')}</div>
+    <p class="mood-dica in">Toque nas fotos para ampliar</p></section>` : '',
 
   `<section class="pg">${bg('LOCAL')}
     <p class="rot in">Quando</p>
@@ -307,7 +321,7 @@ const paginas = [
     <div class="fio in"></div>
     <p class="rot in">Onde</p>
     <p class="grande in">${C.LOCAL_NOME}</p>
-    <p class="in" style="opacity:.8">${C.LOCAL_ENDERECO}</p>
+    <p class="in">${C.LOCAL_ENDERECO}</p>
     <a class="btn ouro in" href="${mapa}" target="_blank" rel="noopener">Saiba como chegar</a>
     ${ok(C.AVISO_CHEGADA) ? `<p class="aviso in">${C.AVISO_CHEGADA}</p>` : ''}</section>`,
 
@@ -319,11 +333,10 @@ const paginas = [
     ${temPres ? '<button class="btn in" id="bPres">Sugestões de presente</button>' : ''}</section>` : '',
 
   `<section class="pg" id="p-final">${bg('FINAL')}<div id="petalas" aria-hidden="true"></div>
-    ${monoFinal}
     <h2 class="in">${T.FINAL_TITULO}</h2>
     <p class="kicker in">${T.FINAL_FRASE}</p>
     <button class="btn ouro in" id="abrirRsvp">Confirmar presença</button>
-    ${ok(R.WHATSAPP) ? `<p class="aviso in">Tem alguma dúvida?<br><a href="${wa(R.WHATSAPP, `Olá! Tenho uma dúvida sobre os 15 anos de ${nome}.`)}" target="_blank" rel="noopener" style="color:var(--ouro)">Pergunte pelo WhatsApp.</a></p>` : ''}
+    ${ok(R.WHATSAPP) ? `<p class="aviso in">Tem alguma dúvida?<br><a href="${wa(R.WHATSAPP, `Olá! Tenho uma dúvida sobre os ${C.IDADE} anos de ${nome}.`)}" target="_blank" rel="noopener" style="color:var(--dest);font-weight:500">Pergunte pelo WhatsApp.</a></p>` : ''}
     <button class="btn in" id="rever">Rever o convite</button></section>`
 ].filter(Boolean);
 
@@ -332,14 +345,14 @@ const pgs = [...document.querySelectorAll('.pg')];
 $('#dots').innerHTML = pgs.map(() => '<i></i>').join('');
 const dots = [...document.querySelectorAll('#dots i')];
 
-/* pétalas rosa caindo na página final (se o arquivo não existir, a pétala some sozinha) */
-const PETALAS = ["data:image/webp;base64,UklGRvAMAABXRUJQVlA4WAoAAAAQAAAAiwAAcAAAQUxQSNMEAAABoEbb1iFJehGRLNtt27Zt27Zt27Zt2zbLtplZyfgGVan4XvyOiAkAm1WWKF3C38vdxdnN3YEF1N3rTz7z9fvn148f3Lvz6NGFXQuHtm9Y3kuBkbzq7EdxOmI6r0mL+/3s5IoB1dwZVNx6HA3SEEvzqvCH85v7MFgwza5nECtrYp9uaOuKgsf0KGKLfOLdyRVktFO2vaEhtqr9vq1LKQXFpM1OphBbNiS+2DCkuRed2DoHU4jNa7NjH85oVNKZoU259VFEoPmRb08vG96opI8jS42274mgtRmhbx6cXTe2ay0vmfC4UZGEhobc5L93d8yfNK1neXsBKedmEXryOo02/eeZGV2alffghOCxS03oq06J+f5sVxOpzfmdNxJqx64vamM+FwjN+TvFbcrtEKH8KX+QeHvaiN22fNoZHi7f8/LBWFdbYEakERx1l8taj+0VRtB85GMtbsBvgqe+s7X6hxFMj8ms4/mSoKqe72yVgSpciOr2hDbuFlOeJegasy77W6peJD6EkCP2FpqpQUm3RmkR1zsE5/z5Uku0TUOKpPa2ALuFx4r8qGFemZ8E72uuZo1SIZY90BzlRYL5h9JmlA9GjRx1MG1wPm7pLUySHiW466eZVD4YOXKIM2WyHrvAJiY43iPY6+6WLaxRInpEt1VeELPCgB8Jq1uQxzMiAnUTC2oWLwbIcen/mFUGURBY8X++r4go1G9WAECnTHFAouoCsDuJSDTMAPB6JxbIFTl4vRUNsdVAeVU0kOXAnBAPDx3ggHj4XhTWiYcfxWGWeHjkAmPEwy6AfgaxYJgE0CxXLARXBKgYKxKM0wHA/5dIuOkEAPb3xEF0fQAA6QVRkNkf/s+dEAV7uQJghxiIrAwFrxEBuilQ6Bwevwv2hY3Qove3IhTeV4NdSicwsasaOfV4MLVlDm78eolJNZJwO+MKJpcMR+2UJ5ge8Bcx7U5nMNPzC16aFfZgrt0DtNImS8Bs7jBWP7uDJefyKKmOlAOLDtQgpHnVXw6WbZ+Njv71ME+wdLkIbH7N8AHLu7xGRfVtZXmwpvwKHvrok739wLrMJhQM2szAi5Mry8HqNQKplpurSg18cf3wkoGVHcAmu6fQK+/c9JlzhtUNcFEwYLOj02mVsNiPBZvn1unoFDdGAUL0ucbTKG6SAoRZen88fZKnKkCosvY3EhLDk/UUSVzgCAL27DqpyehQeiSu8ACBs51DqJG1pygIvmk4LQwXK4HwnW/QIrQ1UJCZp6VD2iIFDaDmGyqoThcDKkrHplCAf9EQKOm1L0tw6uedWFpAtZtagRkfNwN6Mv1jBPa5PUsRcN+jEVRgfxao2jBIQPz73jKgq2KTTjD5d5szQNtaX4WSubsU0Nd+aYYwQuZ4A41r3jcKIOVUaylQWTo4spCQGy+zdbwN8JlPJ3gBrR2WRuXlZST8PjmwQdOV75N1VjMGzyjGAL3dBq9aPKpNRX9XJ4+SXQ7+ztBbxRBzpqsC6O7gqmSAYViWk5UdeSY0K09jtARv1KWHXBvuCZhKyg7ecPhJRFa+0TRem/T75YX5bXwBW8a5RLtpO679yNIYDEae8EZ1eviHKzPaV/PiAGeJZ6XWk3edvXr/ydP759cMalzBhwPcOUfvomXKlSvhLgUKAwBWUDgg9gcAANApAJ0BKowAcQA+bS6RRaQioZarvmBABsSj5XpBtbJJjHuIAZ7JmprvBrkX+5/Izoq+svCPUB34+4D1T/0z3gH3Ae0B6xvNE/xnWAegB5ZnsL/uX6WODUNsvnS7AyaBf/EKQM6Kf9iYwXK2AAi+4S2gTtwht6Scr+NUyGv6Mgh/h36kQ/tU3MRotN7IxgtOgIvDIYUrYLj4FP//KEyCu1i5XtBk9MCOkOJYsIFdYVNCEnKDXq+6NaBRT/T308hDf0qlcw2VaLNvMPsdEVfELcFSmKkawvlHl74FxVmgrFwIZkQNlVxtj4DAf/ulPksXHa6J0xf+y5efWaf+QDcvPw+xYf3mg2JFlTFQVpbfKLvjI5xn1rHr+QHp/xqukb763uB02tj7NgmSxW9/8p1UaIiK+qtHZiasZjzZz6mC6oCQDp4OIJ5ZFo9FAqDVNZtqLFOR2UplqsAA/vrif/9////v9d/9+dWYU8jCKwO8krJrTwhWR5drgybTA9aL5T/VvO5m9er4VJKCdSXquEW2ecR+wf67/QvuPurwUdIga+gll1qoq3KD/CdUVfI/oF7v1heKoPw8knJljKmSDd4GdomGJHzk9VVxNq1PazYhlMXA1oGPtH8v/0zjyo9zajFIwXdvjKDWwXuCX7f+khWHZwVGCn/NBtAex68cByVQi9vjz5rfGxjLLrziZFR2PhzHMTOZcvHXTnN8P5GHn7n6D8EZLj+FEf/EAOcSH48U8kNeW+9fo3jvlq/RXh93OVSPgUynbi6Jxpf2yC27NaWaZPnBywzL7spmACmLtxDA7YFJrc1eOFdIWcDQv5+G5JQNvaZ6/FGXvKrTp3cD9L/+PdYzrDFyRDNCMc+/DNtFEAbUxDzYL29U30Bgq1xMFX22U9wuDuZkdJY6wKbL8xQe1REGv+fYfuGVudnxkbJtsgdKMSF4Bh93mKa2k+JuGCc7TbJtvr9oclof/EUAVIcVLPX9JaNnckZIuEH7de7q80IojBhxcfSMTv6HgGRXtf2FLQoG+JZoX9X5cQb87N/vY/bYH8NJ+gm8YoDDnYZ+SsjeLY4hX8GE0V5O9vuUwBkA2S/O5IRXU0vQaVTdnJCweDt8Mc3XZDeG0jsl0EFy3F+fHC68KBb/qTXx8Od+zco5ZtwvC9QpNm9qc9dvZRcUtos7BfIYM1+cEp0Whpit1TEv5wXbNrppYbINyjXgbZ9Zbm7Q4ZgdzptWE+d6NmIfsmzanH1EzTrByHQtwT7VKo8Rm+/OrBFZ4koP3D09PGVsmFMovOq/ZITTRuJHE8VDOstoHBwaYd5IvilXDb9Wb6PCTSdB0hHoOtwYL91IOfH6kNpdeFFeFbOcn2ZbxG23P0whJpgpolN/kz9GsEfHeUjf0flrYgdaPMqTfkCTlbN78kmC6vxU+Xdidn2B6VQ/ConwDKulJ+dxMGs1Th+k1E5MmK1bX1y54ZD6oJkFbn931fewv+bzojSAaWcPNd8RIJ0iwdQdbUud3c97Dn//7Cq3mSi01j9X1rL8EYxH7G9fvHA7PE2UkHTzgayPZ4JTUjjhlmoaADgn0TluSfsTn3C9lE/LGat5TbnvIuZXrPb8OR9oPNsmvHlTKtzCVgk5pg1ApGjVRWAUU0pBGqe7Fnmr+yEonXL4s0ucm8Dqa7Y865jtXo99l/b6rApj7JXoXTAD9YLbCb/BWI+xQLiYQOdVPXyOwFB7wsO5yrWt8Ccb6vhAHGRIc3DWdjUtt4mQOxPn0uyzQSnBSjVqHX4etK2rmtwVR4CQ+wGk7eReJSB8HsBI+jkbKBRRm/nQZ82gvQAQYk3lOvzQ1VCGcHARVJG/xlEHW6Ek4k/y6uAP5eoJtwILxtiPB4KGfk4SnwMrych3T3AH47vlFbgg7nk3Cj6Vwf3/CrimS75Wyp9oRqXWHFNy1q7zBVYDYaeuqi7s0GtCQapz0Efwk78gSMtgMn4uxabO5+1VgPwGvGxT43QSf1S05HisORxGN7cz4SXWe6N8tZqeA2SwUzBKpe5C7L5pgeFUbWIUKr3z+rimTG0Ob/uMY0VzwQwmbYpnPqgklbuYSUZEAX+0l22XmD6C1jC254cMGy84qckAsmL2esxWmCjWY/MaVZj7/9v0hv/LjnmBr+9SOCISMBrsMPVdmMVXsS/77GeXdX1dejNi/yEgHIfgb6f4cK9MT4mvIbJ//ER7c1OH19ogXp+gnKKS+UlZ65KNAPV9RAY69WHBv0jQu9hBDDBp+edhfwMPmmFgDCd8ktxYWRicL8OWc7qFNBEMlqEZdLeGMMBzfRCfeG6ZsiR3/+7aMwyzvu/DKGaFV3kenANIewPI4kyhvFlrLAdkX6aEBdejNLdHNPUpAPbDra2Gf//idlIytext2G5dqfIniekw8v3RoEn/QxJugj4gUD1bxWLFAAdeHEnjIc5DqDNdmoXH0FyJtjuzRJtAVOkuWRMpoSY2ezL8N1RO2Gjhq99/SZ1BMXNusQvd1wrI0nwEmRi6siAeutOi+bHQfirMOWrUmHRpXBT1fTih0o/z6ltkDcn62mOMrbAJ+nbP0HmPfTSi3AEkgdr/XuZh5z2xN+DwqaaGDhu+xvB0WJJa8Bmgd+Nt9ehQs5tAFQGEOt8wfzeJS3cNCCUB9v3Ew6PF6N6U1ZY5Er9xTjDJPQJNu9gAAAAAD4rD/x75pAPBPUv5dVf8FIOe3pb/g38GLhb2AAAAAAA=", "data:image/webp;base64,UklGRqYNAABXRUJQVlA4WAoAAAAQAAAAigAAiwAAQUxQSKYEAAABoEZb2/FGu5Mawdi2bdueKce2bdu2bdtWbduD2s39oUlePPfzOyImAORspq3UoNPwEUN7Nq+hAZI1DXuPnrdg0coV644+/h4Sl5yVlZmWFP3j+OgaVqQoyw1YdPzr71wUOPbVthE1LUkoVr3t3Iv+eSh27ItdQ2uYMa7LKa+YFJRoXvTLPY4tSjFLvS0VpZ7sf9q+ugWLqtxEecY8WDtnenc1W7q6opyzvqzq0rKBihE2c36j3DNTfn0cqmBB66fIxujK8jOfHY+sXCe7UicKkJnJnWTW7wey9GdtOVmvTkW2+jlbykZ1FJmb/2RsTRNZlLiCLNbFPl7czFRyFe4js/9c7aSUVpVXyPKU07Wl1PArMj7QXjo9gpD5WWstJTIiASk8qZXEsN9I4yWNBLrEIJWX1aLV9EE6z1iJpL6PlG5SirMQSc2dI0qtSFowa7oYu5HajHHC1Y8hB5OdBDuMBP91EKjNL4rw7wBBLG4jzVEthZiYRxS6lDeuTgSSfcrEGIuLSHdWZ2PG5hKGpxSGlfZAyv+0Nmwu0n7d3JAS7sRltDNkjI443GmA7Wuk3kWlr1smeent9e1F+rfqUX3jgB+2hdWO5YC01oUNyuUAXF3YIuTBn9r/md/hggLn/zX5zQX4zgYAZiIfZnUBUJznBNwKUMSFF15aQN0EXvAoCv3yeMG7BMxDbigOp7ghuLzqMzckNKwWzg1p3dv+5YZcB7tsbsgbPbOAG7JHzNNxQ1KzmQXc4FZsfB43XFXa5fCCbjJ0S+OFqOrQNIkXXltCjQheuKWAUj68cBWgmDsvPDAB1RdeeGcFyke88MUG4DwvuGgA9vBCQGmAJbwQUx1gNC8k1gHokMEJvxsCVI7ghMS6ANbvOCGsIgAc4oTvKgCYxgm3lQDQNpsP1gIAlAvngvz+/7N8wQVRlf4Hm7nguUUh/XN5YDUUWiqAAzI6FgbnOMBVrWcGBxwDve3S6Ruvr6QfeclN9cFF8ly0Bowl7wwYWCuBuuWGmN0iLn+AIeCsoy24rEHFPWk7pzAIZuooK3AAw9WvKPMpYQS0TiRsIRh9gi7/MsbZ0TUTjO9VQNUnjQCDdURl9AYBHZHofQoh+hbQ9KMUCNngD0mp3UFQrQtJ2xXCKA5S5F0aBB6UQ0/+aBBa/Y6emxaCwdh8aiLqgvDaT8Tkjgcx7fNouWIqivULUgKqg7j2+YT87Qsiqx7TkTcTRG8WT8Y2E/FgARXHLEGCqvs0HLABSdYNI0C30xwkOjSVebpdZiDZKemMS15qChJ2CGXal24g7aoHUpiVvLU4SL7jKzYVPG0PclRvSGdPzjN7K5DpxGzGJN/qbQmyVV5nSvDeVkqQsx07/jyZWB5kbnsolgWZPifHN7QA+ZvUGPcsX1bJPjcXdCwJzLQYFyWXVI9zE5oXA8a2OP/t8d4TkZIqiHq1Z2yLogpgsdocoOaZHImkhLxe16eKNbDdxM5DvMSP+ye1qmAJFJZeFytMyKeANMR0z/OT6lsBoXX3BBuXsreqTZnWw+3allAAteVHHHgX8Sc9O0+HiPnpwac6AOlW1dv0HDZh4YatG6f1rAiMBVZQOCDaCAAAEDMAnQEqiwCMAD5tLJBFpCKhl0vm5EAGxKPsOlo4sg3ELX03RzABDo2xHnK5PpOav7N8OdOaiuHR9wHqn9S3zAdDfeMvQA6UryVcG8bXY78fp0I/wGMS5y0ATkq3PakCwDhrZsCoSN+U1VPb1EyN6VaLPRLU7+PyKiQHtdHr2c79Bs9OAGyiCHKKUqHkAC72Vw9sT8aLAVczMFT9WMqRBzbiCXbA8H3+1Ji1wjYo5kUYmswn5WggpbrsF682WQy7pwlU0cZdyuaElLKEnJFMrDQRn0gFlpayeSjHXnE2EeuwirWGGXMpPT92PLwQmbIkQV4gtEvMTISYlxlLHKU2MxYhuw5fXP5U6qeEGVofAvX+FWBu01nU4oPK1F7QKo7R6GI3qSCgYbHYh2nZ3tN9GFV++Ll85TTmBiqtJOIoJqMC+tt6WKb/+NlruJqS1Iq/tUTjMaw4IkEhD4uFxp9JZPxgWRkuzFK9pO7RbsoxdUeIHjRyL5O7iQ0DJsDpCPijEvVqXoWPLDwUPpDNIMX7rALVFY35rvcjX/H/MMGUOVwAAP54VFn/wt9aHt570ZiZrFrA6V8QJtDHdQFeUtijNNK+U2yugJ7QUyWnhiZD0WFiPqG0TfycfrMCYLsjFnKH985nulDXPhrqded2px3xMttRDpE8dpsDJoLgxKeiE2aPy/mYhW3Zfv4c9+s15qUhXWOv51hUiZK+HMNf+ImUh9cwVp7FGYBRrB0G/NPH/L8WLDPLHHPF5D/4X7WDWl/2eyCUsP+JPaG/kqbNzX98GOqZwV8dN12jBzRPelt9/79DD15tde8s7sqCgdKh9hkmj/wQOAulzcXnNR3kV1jdrmQ106x/VPfE/YlvJwE9DRhwkMSKN1XE/ho/C99HhUB/r60jvtjkhazPkPHnSFUIfYkP8/rA/+azPLIxa6inOMb3LgaZuWmfd4NHNRFTPNvwvCmvbx/E+QC3st6ctpQyphn2KI+heDIRrz7FTZU+0BWrz4qSAAZ8++JwRWPquPThmxVcnsSbxAwnVj79RJv55OnC1726KXn9EzKZqUE/q92MgYTD1JXyHt0Mqnj61JboCtIHiVL+ftHdlXBswWX/ZE7qHJP0ldn8T3k4v4fwZgZjHPZEMZpGCLbOK1T7fIQUbK+PLCQjRxNGUNSe7KB7lj5VFAnbkQQc/XB9FzStykHpvTDnI6s83uf7fofBAxqcZHE4LMbAh1k4suTydqvvwOnnELzY7HBTUVF3UutbO8ti+DKNbNYmqpzn6bCBfJ+mTXHd+X7TsGDthuTRkDVgyrfGDOzkhH+rTyn2Oxo8S+h9F5/LMAeM2DZeURyGlCX5rVThU8VVwdED+FlX53/7shzJwkOxUEVR2EhLGILpDiTtUv91MXxETyPgwKYIuJI20y94DmAEbQF2AXXPD4objj5rXQaNOYm30VmdsGZTY9Mg33kZXwCV0Qx9umDeYkTPWj5ycB7B89ji8hmlwWB+JUs/QHRbIq8pPhZvDzheiQk2D7dFVsAHqiu5zhIEIZYnhpoRAYA0A3yApNhBn5I32LFz3QgLkRt4lVs9QZv06Ak9KGsqCAfjZ/sjui0/CnGUR0u8YfDqnmzYeLWNusYt1lmI50TxgNvUHJs+5SUsFcCpx9fUqQJblbWdOQda3sRSkDK7T0htOzZhYx5LT3CMmRAbSYIAjnzjjEtcKYHtFnq6EqEaYP+gDL3+C2umSA25pLY7wdQ9EWQsokyrUNaDcZCFkj2AzYHtYYQY0o0IfEIli4ZEYHqpcAKH4rvV/unJ8PcqfNj5+4ACzmF57ayRcqA2rqrpScRyWuld3xmZtezuUOki8dVs0mSkqSTzoNsT9bMo/5nYNEXaBv/Tbp6Zcf5/GSTwD0x5b5tKrizrZ5zNaEVoafg7b7Xo8v5PcdT54Ib2InT/ddTc38AWN+OaSkFdFITgnmKkn/zpaG/GSz80ia1lEaaN/C3eMaHvS2ivnpEN+fFwjUx62A9PE0tqlMdSJnsJsCHRoG3eDPsfPjpaz7F26aDLnkyzwUiaX/xSiMPuQgW8D1PHUgGtJu1Sxb5cdmWo1jV557yUdQ7oqCcBRu1IaQlysdYITZoxgaExJZxyCTDXjKhGSNj6/BP/uQNfIfinvdsRGHqoPtLrcLQ9t49lBaJpphvTACQlxk7HyhVde+GnfEoAaWE14blut1ojksz2yAcYD2hc0zElrlbt8BHpBP86JHGukWs4WjxDxKn39kV/maMt4sKmN80STHV/xiO578DklRYOHnvQMA6/Pacvhfk/E/cCt1qjkMjIXnhBtZikkeh555QxVQT0i22LpvxjTVRkEzHqfjAkrYr8AW9ZniWx3Jv/Xm3Ppv+JPVfJWatc+H66YrsaYaktWfXJ+QE+4bcpASgFvsxmTEqlVRJCWCUZRZHgf7XU4lfvtzHEeJf9uJvs5WGu5fYhUaAi8iEShemk30AJ/rayQ3Ys7hlqRqgrhbUHxHhgvv4+TiW7F6yVGeI7WX003G94PmOAb53yMNBKkFXRjjHhXuKNZpiI/zEN9epHm6yRpMl12o0L6ewIm5G2EVYptxNeL3HWGgpsjqN9tIr4k+zRJZfDWTssQcnVQIsV2IOFP9PT3vo6jk2wKR4aXz/35cabCtDjo5HEUgg4IN4KG29M9EJ4X0stBxS7cXRDVf65/jvbUKGtUyGxyHfDlW9YOjm+It+7cgCaxm/EQPJFTFoiu6jTneS0XNkPpno7XTR3/Q1g9LSX/8MAj2dru7JCM2+hUIFF6bP072s4oWYosAGJCO5yhOaPmDQhbse/vjj+xwnPc6eG6AvAnp3t0a98J7M50PjbPoU6ojiYG+N0y+iO0C5y3zyTSdxA55wESlqQxjlvtyicyMjEvLg74LugHRjLS9pecxX22TaRDK2HGLGBYuJZgEQ9nqdY2AOl4pbLNCL6sYkpWvBzSsSAPlxfgo/WS//lxwOn8Vsve6dASKiod9PWDiaqEJpR8uxIZrr83KDIZ/7VoXPSAAAAAA=="];
-$('#petalas').innerHTML = Array.from({ length: 22 }, (_, k) => {
-  const w = 26 + Math.random() * 30;
-  return `<img class="petala" src="${PETALAS[k % 2]}" alt="" onerror="this.remove()" style="left:${(Math.random() * 96).toFixed(1)}%;width:${w.toFixed(0)}px;--s:${(Math.random() * 90 - 45) | 0}px;animation-duration:${(8 + Math.random() * 7).toFixed(1)}s;animation-delay:-${(Math.random() * 14).toFixed(1)}s">`;
+/* pétalas translúcidas caindo na última página */
+const PETALAS = ["data:image/webp;base64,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", "data:image/webp;base64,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"];
+$('#petalas').innerHTML = Array.from({ length: C.PETALAS.QUANTIDADE }, (_, k) => {
+  const w = 22 + Math.random() * 22;
+  return `<img class="petala" src="${PETALAS[k % 2]}" alt="" style="left:${(Math.random() * 96).toFixed(1)}%;width:${w.toFixed(0)}px;--s:${(Math.random() * 90 - 45) | 0}px;animation-duration:${(9 + Math.random() * 7).toFixed(1)}s;animation-delay:-${(Math.random() * 14).toFixed(1)}s">`;
 }).join('');
 
-/* ---------- carrossel horizontal ---------- */
+/* ---------- carrossel ---------- */
 const sVira = ok(C.SOM_VIRADA) ? new Audio(gh(C.SOM_VIRADA)) : null;
 const trilho = $('#trilho'), folha = $('#folha'); let atual = -1, busy = false;
 function ir(n, som = true) {
@@ -356,7 +369,6 @@ function ir(n, som = true) {
   dots.forEach((x, i) => x.classList.toggle('on', i === n));
   $('#canto').hidden = n === pgs.length - 1;
 }
-/* virar página de verdade: a página atual gira sobre a lateral esquerda e revela a próxima */
 function virar(n) {
   n = Math.max(0, Math.min(pgs.length - 1, n));
   if (busy || n === atual) return;
@@ -385,8 +397,26 @@ deck.addEventListener('touchend', () => {
   ir(alvo);
 });
 deck.addEventListener('wheel', e => { const n = Date.now(), v = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (n - tw < 900 || Math.abs(v) < 20) return; tw = n; ir(atual + (v > 0 ? 1 : -1)); }, { passive: true });
+
+/* ---------- moodboard: foto em tela cheia ---------- */
+const lb = $('#lb'), lbImg = $('#lbImg'), lbC = $('#lbC'); let lbI = 0, lbX0 = 0;
+const lbMostra = i => { lbI = (i + fotosG.length) % fotosG.length; lbImg.src = fotosG[lbI]; lbC.textContent = (lbI + 1) + ' / ' + fotosG.length; };
+const lbAbre = i => { lbMostra(i); lb.classList.add('on'); };
+const lbFecha = () => { lb.classList.remove('on'); lbImg.removeAttribute('src'); };
+document.querySelectorAll('.mf').forEach(b => b.onclick = () => lbAbre(+b.dataset.i));
+$('#lbX').onclick = lbFecha; $('#lbP').onclick = () => lbMostra(lbI - 1); $('#lbN').onclick = () => lbMostra(lbI + 1);
+lb.onclick = e => { if (e.target === lb) lbFecha(); };
+lb.addEventListener('touchstart', e => { lbX0 = e.changedTouches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - lbX0; if (Math.abs(dx) > 50) lbMostra(lbI + (dx < 0 ? 1 : -1)); }, { passive: true });
+
 addEventListener('keydown', e => {
-  if (modal.classList.contains('on')) return;
+  if (lb.classList.contains('on')) {
+    if (e.key === 'Escape') lbFecha();
+    if (e.key === 'ArrowRight') lbMostra(lbI + 1);
+    if (e.key === 'ArrowLeft') lbMostra(lbI - 1);
+    return;
+  }
+  if (modal.classList.contains('on')) { if (e.key === 'Escape') fechar(); return; }
   if (e.key === 'ArrowRight' || e.key === 'PageDown') virar(atual + 1);
   if (e.key === 'ArrowLeft' || e.key === 'PageUp') ir(atual - 1);
 });
@@ -401,7 +431,7 @@ function conta() {
 }
 conta(); setInterval(conta, 1000);
 
-/* música (YouTube ou MP3): começa no primeiro toque do convidado */
+/* música (YouTube ou MP3): começa no primeiro toque */
 const audio = $('#audio'), mb = $('#musicBtn'), MUS = ok(C.MUSICA) ? gh(C.MUSICA) : null;
 const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/); return m ? m[1] : null; };
 const MID = MUS && ytId(MUS);
@@ -430,7 +460,7 @@ if (MUS) {
   mb.onclick = e => { e.stopPropagation(); parar(); tocar(!tocando()); };
 }
 
-/* janelinhas dentro do convite */
+/* janelinhas */
 const modal = $('#modal'), caixa = $('#caixa');
 const fechar = () => modal.classList.remove('on');
 modal.onclick = e => { if (e.target === modal) fechar(); };
@@ -454,7 +484,7 @@ $('#abrirRsvp').onclick = () => {
   caixa.innerHTML = `
     <p class="rot">Confirmação</p><h2>Confirmar presença</h2>
     <p>Preencha seus dados para confirmar que estará conosco.</p>
-    <p style="font-size:.85rem;opacity:.7">Por gentileza, confirme sua presença${ok(R.PRAZO) ? ' até ' + R.PRAZO : ''}.</p>
+    <p style="font-size:.85rem">Por gentileza, confirme sua presença${ok(R.PRAZO) ? ' até ' + R.PRAZO : ''}.</p>
     <form id="fr" style="display:grid;gap:14px">
       <label>Nome completo<input name="nome" required autocomplete="name"></label>
       ${R.PEDIR_TELEFONE ? '<label>Telefone (opcional)<input name="tel" type="tel" autocomplete="tel"></label>' : ''}
@@ -465,7 +495,7 @@ $('#abrirRsvp').onclick = () => {
     e.preventDefault();
     const n = e.target.nome.value.trim(), tel = e.target.tel ? e.target.tel.value.trim() : '';
     if (ok(R.WEBHOOK_URL)) fetch(R.WEBHOOK_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ nome: n, telefone: tel, data: new Date().toISOString() }) }).catch(() => {});
-    if (ok(R.WHATSAPP)) window.open(wa(R.WHATSAPP, `Olá! Aqui é ${n}${tel ? ' (' + tel + ')' : ''}. Confirmo minha presença nos 15 anos de ${nome} (${dia}/${pad(d.getMonth() + 1)}/${ano}).`), '_blank');
+    if (ok(R.WHATSAPP)) window.open(wa(R.WHATSAPP, `Olá! Aqui é ${n}${tel ? ' (' + tel + ')' : ''}. Confirmo minha presença nos ${C.IDADE} anos de ${nome} (${dia}/${pad(d.getMonth() + 1)}/${ano}).`), '_blank');
     caixa.innerHTML = `
       <h2>Obrigado(a), ${n.split(' ')[0]}!</h2>
       <p>${T.AGRADECIMENTO}</p>
@@ -474,7 +504,6 @@ $('#abrirRsvp').onclick = () => {
     $('#fx').onclick = fechar;
   };
 };
-addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
 </script>
 </body>
 </html>
