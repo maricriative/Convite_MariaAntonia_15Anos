@@ -38,9 +38,15 @@ h2{font-family:var(--ft);font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem);line
 .grande{font-family:var(--ft);font-size:clamp(1.6rem,6vw,2.3rem)}
 .convite{font-family:var(--fm);font-weight:400;font-style:normal;font-size:clamp(1.4rem,5.4vw,1.85rem);line-height:1.4;letter-spacing:.02em}
 .data{font-family:var(--fd);font-weight:400;font-size:clamp(1.5rem,5.6vw,2.1rem);letter-spacing:.02em;font-variant-numeric:lining-nums}
-.idade{font-family:var(--fm);font-weight:400;font-size:clamp(2.2rem,10vw,3.4rem);color:var(--ouro);letter-spacing:.05em;line-height:1}
-.fotos{display:flex;gap:12px;justify-content:center;width:100%;max-width:420px}
-.fotos img{flex:1;min-width:0;max-height:52vh;aspect-ratio:2/3;object-fit:cover;border-radius:120px 120px 8px 8px;border:1px solid rgba(233,184,194,.7);padding:4px;background:rgba(255,255,255,.06)}
+.idade{font-family:var(--fm);font-weight:400;font-size:clamp(2.2rem,10vw,3.4rem);color:var(--idade,var(--ouro));letter-spacing:.08em;line-height:1;text-transform:uppercase;font-weight:500}
+.mood{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:6px;width:min(100%,420px,calc(60vh*5/6));aspect-ratio:5/6}
+.mood img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;border:3px solid #FFF6F7;box-shadow:0 8px 20px rgba(0,0,0,.4);background:rgba(255,255,255,.08)}
+.mood .m1{grid-area:1/1/4/4;transform:rotate(-2deg)}
+.mood .m2{grid-area:1/4/3/7;transform:rotate(2deg)}
+.mood .m3{grid-area:3/4/6/7;transform:rotate(-1.5deg)}
+.mood .m4{grid-area:4/1/7/4;transform:rotate(1.5deg)}
+.mood .m5{grid-area:6/4/7/7;transform:rotate(1deg)}
+.mood .m6{grid-area:3/3/5/5;transform:rotate(-4deg);z-index:2;border-width:4px;box-shadow:0 10px 26px rgba(0,0,0,.55)}
 .fio{width:56px;height:1px;background:var(--ouro)}
 .pais{display:flex;gap:36px;justify-content:center;flex-wrap:wrap}
 .pais div{font-family:var(--ft);font-size:1.2rem;line-height:1.5}
@@ -99,7 +105,7 @@ h2{font-family:var(--ft);font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem);line
 
 /* pétalas rosa da página final */
 #petalas{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.petala{position:absolute;top:0;border-radius:0 100% 0 100%;opacity:.8;animation:cai 10s linear infinite;animation-play-state:paused}
+.petala{position:absolute;top:0;opacity:.95;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));animation:cai 10s linear infinite;animation-play-state:paused}
 .pg.on .petala{animation-play-state:running}
 @keyframes cai{0%{transform:translate3d(0,-12vh,0) rotate(0)}50%{transform:translate3d(var(--s),50vh,0) rotate(200deg)}100%{transform:translate3d(0,112vh,0) rotate(400deg)}}
 
@@ -126,14 +132,15 @@ const CONFIG = {
   NOME: "MARIA ANTÔNIA",
   NOME_COMPLETO: "Maria Antônia Scipião Leandro",
   IDADE: "15",
+  IDADE_TEXTO: "XV Anos",   /* TEXTO DA CAPA. EX.: "15 Anos" OU "XV Anos" */
 
   /* MONOGRAMA (PNG COM FUNDO TRANSPARENTE, IDEAL 1000 A 1200px DE LARGURA, SEM MARGEM SOBRANDO)
      LARGURA = TAMANHO EM px. AUMENTE PARA CRESCER (NO CELULAR NUNCA PASSA DE 92% DA TELA)
      CAPA: ARQUIVO / LARGURA | PÁGINA DOS PAIS: ARQUIVO_PAIS / LARGURA_PAIS | PÁGINA FINAL: ARQUIVO_FINAL / LARGURA_FINAL
      SE ARQUIVO_PAIS OU ARQUIVO_FINAL NÃO FOREM PREENCHIDOS, USA O MONOGRAMA DA CAPA.
      PARA ESCONDER O MONOGRAMA NA PÁGINA FINAL, COLOQUE LARGURA_FINAL: 0 */
-  MONOGRAMA: { 
-    ARQUIVO: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/fotos/Artguru_BackgroundRemove_Texto_em_branco_fundo_rosa_0449e6a2.png?raw=true",       LARGURA: 420,
+  MONOGRAMA: {
+    ARQUIVO: "",       LARGURA: 420,
     ARQUIVO_PAIS: "",       LARGURA_PAIS: 180,
     ARQUIVO_FINAL: "",          LARGURA_FINAL: 250
   },
@@ -149,7 +156,7 @@ const CONFIG = {
     TITULO: { FAMILIA: "EB Garamond",         ARQUIVO: "" },
     TEXTO:  { FAMILIA: "Jost",                ARQUIVO: "" },
     DATA:   { FAMILIA: "EB Garamond",         ARQUIVO: "" },
-    DESTAQUE: { FAMILIA: "Cormorant Garamond", ARQUIVO: "" }
+    DESTAQUE: { FAMILIA: "Cinzel",            ARQUIVO: "" }
   },
 
 
@@ -182,17 +189,17 @@ const CONFIG = {
 
   /* FUNDOS DE CADA PÁGINA: IMAGEM E/OU VÍDEO MP4 (TOCA MUDO EM LOOP) */
   FUNDOS: {
-    CAPA:  { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1186.jpg?raw=true", VIDEO: "" },
+    CAPA:  { IMAGEM: "1186.jpg", VIDEO: "" },
     PAIS:  { IMAGEM: "", VIDEO: "" },
-    DATA:  { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1202.jpg?raw=true", VIDEO: "" },
-    GALERIA: { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1202.jpg?raw=true", VIDEO: "" },
-    LOCAL: { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1259.jpg?raw=true", VIDEO: "" },
-    DETALHES: { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1266.jpg?raw=true", VIDEO: "" },
-    FINAL: { IMAGEM: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1259.jpg?raw=true", VIDEO: "" }
+    DATA:  { IMAGEM: "1202.jpg", VIDEO: "" },
+    GALERIA: { IMAGEM: "", VIDEO: "" },
+    LOCAL: { IMAGEM: "1208.jpg", VIDEO: "" },
+    DETALHES: { IMAGEM: "1266.jpg", VIDEO: "" },
+    FINAL: { IMAGEM: "1259.jpg", VIDEO: "" }
   },
 
   /* FOTOS DA PÁGINA "MOMENTOS" (APAGUE OS NOMES, DEIXANDO [], PARA ESCONDER A PÁGINA) */
-  GALERIA: ["1296.jpg", "1301.jpg"],
+  GALERIA: ["1296.jpg", "1202.jpg", "1301.jpg", "1208.jpg", "1266.jpg", "1259.jpg"],   /* MOODBOARD: ATÉ 6 FOTOS */
 
 
   /* CONFIRMAÇÃO DE PRESENÇA */
@@ -216,7 +223,7 @@ const CONFIG = {
   },
 
   /* CORES */
-  CORES: { FUNDO: "#3E1722", AZUL: "#5A2236", OURO: "#E9B8C2", TEXTO: "#FFF1F3" }
+  CORES: { FUNDO: "#3E1722", AZUL: "#5A2236", OURO: "#E9B8C2", TEXTO: "#FFF1F3", IDADE: "#F53FA7" }
 };
 /* ======================== FIM DAS CONFIGURAÇÕES ======================== */
 
@@ -224,7 +231,7 @@ const CONFIG = {
 const C = CONFIG, T = C.TEXTOS, R = C.RSVP, $ = s => document.querySelector(s), enc = encodeURIComponent;
 const ok = v => !!v && !/AQUI/i.test(v);
 /* fontes configuráveis */
-const pesos = { 'Cormorant Garamond': ':ital,wght@0,400;0,500;0,600;1,400', 'Jost': ':wght@300;400;500', 'Playfair Display': ':wght@400;500', 'EB Garamond': ':ital,wght@0,400;0,500;0,600;1,400' };
+const pesos = { 'Cormorant Garamond': ':ital,wght@0,400;0,500;0,600;1,400', 'Jost': ':wght@300;400;500', 'Playfair Display': ':wght@400;500', 'EB Garamond': ':ital,wght@0,400;0,500;0,600;1,400', 'Cinzel': ':wght@400;500;600' };
 const fam = [], ff = [];
 Object.values(C.FONTES).forEach(v => {
   if (ok(v.ARQUIVO)) ff.push(`@font-face{font-family:'${v.FAMILIA}';src:url('${v.ARQUIVO}');font-display:swap}`);
@@ -239,7 +246,7 @@ root.setProperty('--fx', `'${C.FONTES.TEXTO.FAMILIA}',system-ui,sans-serif`);
 root.setProperty('--fd', `'${C.FONTES.DATA.FAMILIA}',Georgia,serif`);
 root.setProperty('--fm', `'${C.FONTES.DESTAQUE.FAMILIA}',Georgia,serif`);
 root.setProperty('--bg', C.CORES.FUNDO); root.setProperty('--azul', C.CORES.AZUL);
-root.setProperty('--ouro', C.CORES.OURO); root.setProperty('--texto', C.CORES.TEXTO);
+root.setProperty('--idade', C.CORES.IDADE || C.CORES.OURO); root.setProperty('--ouro', C.CORES.OURO); root.setProperty('--texto', C.CORES.TEXTO);
 
 const d = new Date(C.DATA_HORA), pad = n => String(n).padStart(2, '0');
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -271,8 +278,7 @@ const paginas = [
     <p class="kicker in">${T.CAPA_TOPO}</p>
     <h1 class="nomes in">${nomeHtml}</h1>
     ${C.NOME_COMPLETO ? `<p class="rot in">${C.NOME_COMPLETO}</p>` : ''}
-    <p class="idade in">${C.IDADE} anos</p>
-    <p class="aviso in" style="opacity:.6;font-size:.8rem">Deslize para o lado ou toque em Próxima página</p></section>`,
+    <p class="idade in">${C.IDADE_TEXTO || C.IDADE + ' anos'}</p></section>`,
 
   temPais ? `<section class="pg">${bg('PAIS')}
     <h2 class="in">${T.PAIS_TITULO}</h2>
@@ -287,8 +293,8 @@ const paginas = [
     <div class="cont in" id="cont"></div></section>`,
 
   (C.GALERIA && C.GALERIA.length) ? `<section class="pg">${bg('GALERIA')}
-    <p class="rot in">Momentos</p>
-    <div class="fotos in">${C.GALERIA.map(g => `<img src="${g}" alt="${nome}" loading="lazy" onerror="this.style.display='none'">`).join('')}</div></section>` : '',
+    <h2 class="in">Momentos</h2>
+    <div class="mood in">${C.GALERIA.slice(0, 6).map((g, k) => `<img class="m${k + 1}" src="${g}" alt="${nome}" loading="lazy" onerror="this.style.display='none'">`).join('')}</div></section>` : '',
 
   `<section class="pg">${bg('LOCAL')}
     <p class="rot in">Quando</p>
@@ -323,9 +329,10 @@ $('#dots').innerHTML = pgs.map(() => '<i></i>').join('');
 const dots = [...document.querySelectorAll('#dots i')];
 
 /* pétalas rosa caindo na página final */
-$('#petalas').innerHTML = Array.from({ length: 26 }, () => {
-  const s = 10 + Math.random() * 14, cs = ['#F6C9D3', '#E9A3B5', '#D4768F', '#FAD9E0'];
-  return `<i class="petala" style="left:${(Math.random() * 100).toFixed(1)}%;width:${s.toFixed(0)}px;height:${(s * 1.5).toFixed(0)}px;background:${cs[Math.random() * 4 | 0]};--s:${(Math.random() * 80 - 40) | 0}px;animation-duration:${(7 + Math.random() * 7).toFixed(1)}s;animation-delay:-${(Math.random() * 12).toFixed(1)}s"></i>`;
+const PETALAS = ["petala1.png", "petala2.png"];
+$('#petalas').innerHTML = Array.from({ length: 22 }, (_, k) => {
+  const w = 26 + Math.random() * 30;
+  return `<img class="petala" src="${PETALAS[k % 2]}" alt="" style="left:${(Math.random() * 96).toFixed(1)}%;width:${w.toFixed(0)}px;--s:${(Math.random() * 90 - 45) | 0}px;animation-duration:${(8 + Math.random() * 7).toFixed(1)}s;animation-delay:-${(Math.random() * 14).toFixed(1)}s">`;
 }).join('');
 
 /* ---------- carrossel horizontal ---------- */
