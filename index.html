@@ -93,7 +93,7 @@ h2{font-family:var(--ft),serif;font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem
 #p-capa{gap:10px;padding-bottom:48px}
 #p-capa .mono img{max-height:26vh}
 /* legibilidade e espaçamento */
-.pg,.caixa{font-weight:600}
+.pg,.caixa{font-weight:400}
 .pg p{line-height:1.6}
 #p-capa{justify-content:center;gap:clamp(20px,4.5vh,38px);padding:24px 24px 14vh}
 #p-capa h1{width:100%}
@@ -103,6 +103,17 @@ h2.titulao{font-size:clamp(2.7rem,12vw,4.2rem);font-weight:700}
 .mood{width:min(100%,420px,calc(56vh*4/5))}
 .dica{font-size:1.05rem}
 .caixa .btn.ouro{color:#fff}
+/* títulos e datas: Cinzel Bold | demais textos: Lustria */
+h2,.data,.grande,.rot,.cont b{font-family:var(--ft),serif;font-weight:700}
+.kicker{font-family:var(--fx),serif;font-style:normal}
+.pg p:not(.data):not(.grande):not(.idade):not(.nomes):not(.rot){font-size:clamp(1.15rem,5vw,1.4rem)}
+.pg p.rot{font-size:clamp(1.4rem,6vw,1.8rem);letter-spacing:.06em}
+.data.dataG{font-size:clamp(2.1rem,10vw,3.6rem)}
+.cont span{font-size:.95rem}
+.btn{font-size:1.08rem}
+/* "Próxima página" centralizado na aba */
+#canto span{left:36%;top:36%;font-family:var(--fx),serif;font-style:normal;font-size:.7rem;line-height:1;letter-spacing:0}
+@media (max-height:700px){.pg{gap:12px;padding-top:52px;padding-bottom:56px}}
 </style>
 </head>
 <body>
@@ -129,11 +140,11 @@ const CONFIG = {
   AVISO_CHEGADA: "",
 
   FOTOS: {
-    CAPA_CONVITE: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/fotos/Alterar_imagem_e_texto_vertical_48fb9b76_2K.jpg?raw=true",   // ← IMAGEM DA CAPA INICIAL
+    CAPA_CONVITE: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/fotos/Criar_convite_digital_personalizado_e48017af_2K.jpg?raw=true",   // ← IMAGEM DA CAPA INICIAL
     CAPA_FOTO: "",
     CAPA_VIDEO: "fotos/MAVIDEO03.mp4",
     DATA_FOTO: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/foto1186.JPG.jpeg?raw=true",
-    GALERIA_FUNDO: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/fotos/altere_para_vertical_fb1fe482_2K.jpg?raw=true",
+    GALERIA_FUNDO: "https://github.com/maricriative/Convite_MariaAntonia_15Anos/blob/main/Recriar_imagem_com_textura_bad7e94e_2K.jpg?raw=true",
     LOCAL_FOTO: "fotos/foto1208.JPG.jpeg",
     DETALHES_FOTO: "foto1266.jpg",
     FINAL_FOTO: "foto1259.jpg",
@@ -147,7 +158,7 @@ const CONFIG = {
     PINTAR_COM_COR_DE_DESTAQUE: true
   },
   CORES: { FUNDO: "#c85c7f", TEXTO: "#FFFFFF", DESTAQUE: "#FFFFFF", IDADE: "#FFFFFF", BOTAO_FUNDO: "#FFFFFF", BOTAO_TEXTO: "#c85c7f", CAIXA: "#FFF0F8", VEU: 0.55 },
-  FONTES: { SCRIPT: "Alex Brush", TITULO: "Montserrat", TEXTO: "Montserrat", DATA: "Montserrat", DESTAQUE: "Cinzel" },
+  FONTES: { SCRIPT: "Alex Brush", TITULO: "Cinzel", TEXTO: "Lustria", DATA: "Cinzel", DESTAQUE: "Cinzel" },
   TEXTOS: {
     CAPA_TOPO: "Uma nova fase da minha vida<br>está para chegar…",
     SAVE_TITULO: "Salve a data",
@@ -165,8 +176,8 @@ const CONFIG = {
   LISTA_LINK: "",
   RSVP: { WHATSAPP: "", WEBHOOK_URL: "", PEDIR_TELEFONE: true, PRAZO: "" },
 
-  MUSICA: "fotos/musicama.mp3",       // ← MÚSICA: ex. "musica.mp3" ou link do YouTube
-  SOM_VIRADA: "SOMde pagina.mp3",   // ← SOM DA PÁGINA: ex. "virada.mp3"
+  MUSICA: "",       // ← MÚSICA: ex. "musica.mp3" ou link do YouTube
+  SOM_VIRADA: "",   // ← SOM DA PÁGINA: ex. "virada.mp3"
 
   PETALAS: { QUANTIDADE: 16, TRANSPARENCIA: 0.5 },
   PAIS: []
@@ -177,7 +188,7 @@ const C = CONFIG, T = C.TEXTOS, R = C.RSVP, F = C.FOTOS, CR = C.CORES;
 const $ = s => document.querySelector(s), enc = encodeURIComponent, ok = v => !!v && !/AQUI/i.test(v);
 const gh = u => String(u || '').replace(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/([^?#]+)(?:[?#].*)?$/i, 'https://raw.githubusercontent.com/$1/$2/$3/$4');
 
-const fam = [...new Set(Object.values(C.FONTES))].map(n => 'family=' + n.replace(/ /g, '+') + (n === 'Montserrat' ? ':ital,wght@0,500;0,600;0,700;1,500' : '')).join('&');
+const fam = [...new Set(Object.values(C.FONTES))].map(n => 'family=' + n.replace(/ /g, '+') + (n === 'Cinzel' ? ':wght@400;700' : '')).join('&');
 document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fam}&display=swap">`);
 const css = (k, v) => document.documentElement.style.setProperty(k, v);
 const FT = C.FONTES;
