@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f944b7">
+<meta name="theme-color" content="#c85c7f">
 <title>Maria Antônia • XV Anos</title>
 <meta property="og:title" content="Maria Antônia • XV Anos">
 <meta property="og:description" content="Você recebeu um convite especial. Toque para abrir.">
 <style>
-:root{--bg:#f944b7;--caixa:#FFF0F8;--texto:#fff;--dest:#fff;--idade:#fff;--btnf:#fff;--btnt:#c85c7f;--veu:.55;--po:.5;--vinho:#c85c7f}
+:root{--bg:#c85c7f;--caixa:#FFF0F8;--texto:#fff;--dest:#fff;--idade:#fff;--btnf:#fff;--btnt:#c85c7f;--veu:.55;--po:.5;--vinho:#c85c7f}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--texto);font-family:var(--fx),sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer;color:inherit}
@@ -92,6 +92,17 @@ h2{font-family:var(--ft),serif;font-weight:500;font-size:clamp(1.9rem,7vw,2.8rem
 /* primeira página: parte superior mais livre */
 #p-capa{gap:10px;padding-bottom:48px}
 #p-capa .mono img{max-height:26vh}
+/* legibilidade e espaçamento */
+.pg,.caixa{font-weight:600}
+.pg p{line-height:1.6}
+#p-capa{justify-content:center;gap:clamp(20px,4.5vh,38px);padding:24px 24px 14vh}
+#p-capa h1{width:100%}
+#p-capa .mono img{max-height:30vh}
+h2.titulao{font-size:clamp(2.7rem,12vw,4.2rem);font-weight:700}
+.data.dataG{font-size:clamp(2.3rem,11vw,3.8rem);font-weight:700}
+.mood{width:min(100%,420px,calc(56vh*4/5))}
+.dica{font-size:1.05rem}
+.caixa .btn.ouro{color:#fff}
 </style>
 </head>
 <body>
@@ -135,8 +146,8 @@ const CONFIG = {
     LARGURA: 420,
     PINTAR_COM_COR_DE_DESTAQUE: true
   },
-  CORES: { FUNDO: "#f944b7", TEXTO: "#FFFFFF", DESTAQUE: "#FFFFFF", IDADE: "#FFFFFF", BOTAO_FUNDO: "#FFFFFF", BOTAO_TEXTO: "#c85c7f", CAIXA: "#FFF0F8", VEU: 0.55 },
-  FONTES: { SCRIPT: "Alex Brush", TITULO: "EB Garamond", TEXTO: "Jost", DATA: "EB Garamond", DESTAQUE: "Cinzel" },
+  CORES: { FUNDO: "#c85c7f", TEXTO: "#FFFFFF", DESTAQUE: "#FFFFFF", IDADE: "#FFFFFF", BOTAO_FUNDO: "#FFFFFF", BOTAO_TEXTO: "#c85c7f", CAIXA: "#FFF0F8", VEU: 0.55 },
+  FONTES: { SCRIPT: "Alex Brush", TITULO: "Montserrat", TEXTO: "Montserrat", DATA: "Montserrat", DESTAQUE: "Cinzel" },
   TEXTOS: {
     CAPA_TOPO: "Uma nova fase da minha vida<br>está para chegar…",
     SAVE_TITULO: "Salve a data",
@@ -166,7 +177,7 @@ const C = CONFIG, T = C.TEXTOS, R = C.RSVP, F = C.FOTOS, CR = C.CORES;
 const $ = s => document.querySelector(s), enc = encodeURIComponent, ok = v => !!v && !/AQUI/i.test(v);
 const gh = u => String(u || '').replace(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/([^?#]+)(?:[?#].*)?$/i, 'https://raw.githubusercontent.com/$1/$2/$3/$4');
 
-const fam = [...new Set(Object.values(C.FONTES))].map(n => 'family=' + n.replace(/ /g, '+')).join('&');
+const fam = [...new Set(Object.values(C.FONTES))].map(n => 'family=' + n.replace(/ /g, '+') + (n === 'Montserrat' ? ':ital,wght@0,500;0,600;0,700;1,500' : '')).join('&');
 document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fam}&display=swap">`);
 const css = (k, v) => document.documentElement.style.setProperty(k, v);
 const FT = C.FONTES;
@@ -188,9 +199,9 @@ const fotos = C.GALERIA.filter(ok).slice(0, 6).map(gh);
 
 $('#trilho').innerHTML = [
   pg(F.CAPA_FOTO, `<p class="kicker in">${T.CAPA_TOPO}</p><h1 class="nomes in">${nomeHtml}</h1>${ok(C.NOME_COMPLETO) ? `<p class="rot in">${C.NOME_COMPLETO}</p>` : ''}<p class="idade in">${C.IDADE_TEXTO}</p>`, F.CAPA_VIDEO, 'p-capa'),
-  C.PAIS.length ? pg(F.PAIS_FOTO, `<h2 class="in">Debaixo da benção<br>dos meus pais</h2><p class="grande in">${C.PAIS.join('<br>')}</p><div class="fio in"></div><p class="grande in">Convido você para celebrar<br>meus ${C.IDADE} anos</p><p class="nomes in">${nome}</p>`) : '',
-  pg(F.DATA_FOTO, `<h2 class="in">${T.SAVE_TITULO}</h2><p class="data in">${dia} ${mes} · ${ano}</p><div class="cont in" id="cont"></div>`),
-  fotos.length ? pg(F.GALERIA_FUNDO, `<h2 class="in">${T.GALERIA_TITULO}</h2><div class="mood in">${fotos.map((g, i) => `<button class="mf m${i + 1}" data-i="${i}"><img src="${g}" alt="${nome}" onerror="this.parentNode.hidden=true"></button>`).join('')}</div><p class="in">Toque nas fotos para ampliar</p>`) : '',
+  C.PAIS.length ? pg(F.PAIS_FOTO, `<h2 class="in">Debaixo da benção<br>dos meus pais</h2><p class="grande in">${C.PAIS.join('<br>')}</p><div class="fio in"></div><p class="grande in">Convido você para celebrar<br>meus 15 anos</p><p class="nomes in">${nome}</p>`) : '',
+  pg(F.DATA_FOTO, `<h2 class="in titulao">${T.SAVE_TITULO}</h2><p class="data in dataG">${dia}.${mes.slice(0, 3).toUpperCase()}.${ano}</p><div class="cont in" id="cont"></div>`),
+  fotos.length ? pg(F.GALERIA_FUNDO, `<h2 class="in titulao">${T.GALERIA_TITULO}</h2><div class="mood in">${fotos.map((g, i) => `<button class="mf m${i + 1}" data-i="${i}"><img src="${g}" alt="${nome}" onerror="this.parentNode.hidden=true"></button>`).join('')}</div><p class="in dica">Toque nas fotos<br>para ampliar</p>`) : '',
   pg(F.LOCAL_FOTO, `<p class="rot in">Quando</p><p class="data in">${dia} | ${mes} | ${ano}</p><p class="in">${cap(fmt({ weekday: 'long' }))}, às ${pad(d.getHours())}h${pad(d.getMinutes())}</p><div class="fio in"></div><p class="rot in">Onde</p><p class="grande in">${C.LOCAL_NOME}</p><p class="in">${C.LOCAL_ENDERECO}</p><a class="btn in" href="${mapa}" target="_blank" rel="noopener">Saiba como chegar</a>${ok(C.AVISO_CHEGADA) ? `<p class="in">${C.AVISO_CHEGADA}</p>` : ''}`),
   pg(F.DETALHES_FOTO, `<p class="rot in">Informações</p><h2 class="in">${T.DETALHES_TITULO}</h2><div class="fio in"></div><button class="btn in" id="bDress">Dress code</button><button class="btn in" id="bPres">Sugestões de presente</button>`),
   pg(F.FINAL_FOTO, `<h2 class="in">${T.FINAL_TITULO}</h2><p class="kicker in">${T.FINAL_FRASE}</p><button class="btn in" id="abrirRsvp">Confirmar presença</button>${ok(R.WHATSAPP) ? `<p class="in"><a href="${wa(R.WHATSAPP, 'Olá! Tenho uma dúvida.')}" target="_blank" style="color:#fff">Dúvidas? Fale pelo WhatsApp</a></p>` : ''}<button class="btn in" id="rever">Rever o convite</button>`, F.FINAL_VIDEO, 'p-final')
@@ -326,7 +337,7 @@ $('#abrirRsvp').onclick = () => {
     e.preventDefault();
     const f = new FormData(e.target), n = f.get('nome').trim(), tel = (f.get('tel') || '').trim();
     if (ok(R.WEBHOOK_URL)) fetch(R.WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ nome: n, telefone: tel, data: new Date().toISOString() }) }).catch(() => {});
-    if (ok(R.WHATSAPP)) window.open(wa(R.WHATSAPP, `Olá! Aqui é ${n}${tel ? ' (' + tel + ')' : ''}. Confirmo minha presença nos ${C.IDADE} anos de ${nome}.`), '_blank');
+    if (ok(R.WHATSAPP)) window.open(wa(R.WHATSAPP, `Olá! Aqui é ${n}${tel ? ' (' + tel + ')' : ''}. Confirmo minha presença nos ${C.IDADE_TEXTO} de ${nome}.`), '_blank');
     abrir(`<h2>Obrigado(a), ${n.split(' ')[0]}!</h2><p>${T.AGRADECIMENTO}</p><p>Com carinho,<br><b>${nome}</b></p>`);
   };
 };
