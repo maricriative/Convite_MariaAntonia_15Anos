@@ -177,9 +177,9 @@ const CONFIG = {
   PRESENTE_LISTA: ["Vale presente", "Lembrança carinhosa"],
   PIX: "",
   LISTA_LINK: "",
-  RSVP: { WHATSAPP: "", WEBHOOK_URL: "", PEDIR_TELEFONE: true, PRAZO: "" },
+  RSVP: { WHATSAPP: "", WEBHOOK_URL: "", PEDIR_DEPENDENTES: true, PRAZO: "" },
 
-  MUSICA: "MAMUSICA.mp3",       // ← MÚSICA: ex. "musica.mp3" ou link do YouTube
+  MUSICA: "fotos/musicama.mp3",       // ← MÚSICA: ex. "musica.mp3" ou link do YouTube
   SOM_VIRADA: "SOMde pagina.mp3",   // ← SOM DA PÁGINA: ex. "virada.mp3"
 
   PETALAS: { QUANTIDADE: 16, TRANSPARENCIA: 0.5 },
@@ -346,12 +346,16 @@ $('#bPres').onclick = () => {
   if ($('#cp')) $('#cp').onclick = () => navigator.clipboard.writeText(C.PIX).then(() => $('#cp').textContent = 'Chave copiada!').catch(() => $('#cp').textContent = C.PIX);
 };
 $('#abrirRsvp').onclick = () => {
-  abrir(`<p class="rot">Confirmação</p><h2>Confirmar presença</h2>${ok(R.PRAZO) ? `<p>Confirme até ${R.PRAZO}.</p>` : ''}<form id="fr" style="display:grid;gap:14px"><label>Nome completo<input name="nome" required></label>${R.PEDIR_TELEFONE ? '<label>Telefone (opcional)<input name="tel" type="tel"></label>' : ''}<button class="btn ouro">Confirmar</button></form>`);
+  abrir(`<p class="rot">Confirmação</p><h2>Confirmar presença</h2>${ok(R.PRAZO) ? `<p>Confirme até ${R.PRAZO}.</p>` : ''}<form id="fr" style="display:grid;gap:14px"><label>Nome completo<input name="nome" required></label>${R.PEDIR_DEPENDENTES ? '<div id="deps" style="display:grid;gap:14px"></div><button type="button" class="btn" id="addDep">+ Adicionar dependente</button>' : ''}<button class="btn ouro">Confirmar</button></form>`);
+  if ($('#addDep')) $('#addDep').onclick = () => {
+    $('#deps').insertAdjacentHTML('beforeend', '<label>Nome do dependente<input name="dep"></label>');
+    $('#deps').lastChild.querySelector('input').focus();
+  };
   $('#fr').onsubmit = e => {
     e.preventDefault();
-    const f = new FormData(e.target), n = f.get('nome').trim(), tel = (f.get('tel') || '').trim();
-    if (ok(R.WEBHOOK_URL)) fetch(R.WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ nome: n, telefone: tel, data: new Date().toISOString() }) }).catch(() => {});
-    if (ok(R.WHATSAPP)) window.open(wa(R.WHATSAPP, `Olá! Aqui é ${n}${tel ? ' (' + tel + ')' : ''}. Confirmo minha presença nos ${C.IDADE_TEXTO} de ${nome}.`), '_blank');
+    const f = new FormData(e.target), n = f.get('nome').trim(), deps = f.getAll('dep').map(x => x.trim()).filter(Boolean);
+    if (ok(R.WEBHOOK_URL)) fetch(R.WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ nome: n, dependentes: deps.join(', '), data: new Date().toISOString() }) }).catch(() => {});
+    if (ok(R.WHATSAPP)) window.open(wa(R.WHATSAPP, `Olá! Aqui é ${n}. Confirmo minha presença nos ${C.IDADE_TEXTO} de ${nome}.${deps.length ? '\nDependentes: ' + deps.join(', ') : ''}`), '_blank');
     abrir(`<h2>Obrigado(a), ${n.split(' ')[0]}!</h2><p>${T.AGRADECIMENTO}</p><p>Com carinho,<br><b>${nome}</b></p>`);
   };
 };
