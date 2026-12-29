@@ -114,6 +114,9 @@ h2,.data,.grande,.rot,.cont b{font-family:var(--ft),serif;font-weight:700}
 /* "Próxima página" centralizado na aba */
 #canto span{left:36%;top:36%;font-family:var(--fx),serif;font-style:normal;font-size:.7rem;line-height:1;letter-spacing:0}
 @media (max-height:700px){.pg{gap:12px;padding-top:52px;padding-bottom:56px}}
+/* quadro de destaque (mesmo estilo da contagem) */
+.quadro{width:min(100%,420px);display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 16px;border:1px solid #fff;border-radius:18px;background:rgba(200,92,127,.6)}
+@media (max-height:700px){.quadro{gap:6px;padding:12px}.pg .quadro~.btn{padding-block:10px}}
 </style>
 </head>
 <body>
@@ -213,9 +216,9 @@ $('#trilho').innerHTML = [
   C.PAIS.length ? pg(F.PAIS_FOTO, `<h2 class="in">Debaixo da benção<br>dos meus pais</h2><p class="grande in">${C.PAIS.join('<br>')}</p><div class="fio in"></div><p class="grande in">Convido você para celebrar<br>meus 15 anos</p><p class="nomes in">${nome}</p>`) : '',
   pg(F.DATA_FOTO, `<h2 class="in titulao">${T.SAVE_TITULO}</h2><p class="data in dataG">${dia}.${mes.slice(0, 3).toUpperCase()}.${ano}</p><div class="cont in" id="cont"></div>`),
   fotos.length ? pg(F.GALERIA_FUNDO, `<h2 class="in titulao">${T.GALERIA_TITULO}</h2><div class="mood in">${fotos.map((g, i) => `<button class="mf m${i + 1}" data-i="${i}"><img src="${g}" alt="${nome}" onerror="this.parentNode.hidden=true"></button>`).join('')}</div><p class="in dica">Toque nas fotos<br>para ampliar</p>`) : '',
-  pg(F.LOCAL_FOTO, `<p class="rot in">Quando</p><p class="data in">${dia} | ${mes} | ${ano}</p><p class="in">${cap(fmt({ weekday: 'long' }))}, às ${pad(d.getHours())}h${pad(d.getMinutes())}</p><div class="fio in"></div><p class="rot in">Onde</p><p class="grande in">${C.LOCAL_NOME}</p><p class="in">${C.LOCAL_ENDERECO}</p><a class="btn in" href="${mapa}" target="_blank" rel="noopener">Saiba como chegar</a>${ok(C.AVISO_CHEGADA) ? `<p class="in">${C.AVISO_CHEGADA}</p>` : ''}`),
+  pg(F.LOCAL_FOTO, `<div class="quadro in"><p class="rot in">Quando</p><p class="data in">${dia} | ${mes} | ${ano}</p><p class="in">${cap(fmt({ weekday: 'long' }))}, às ${pad(d.getHours())}h${pad(d.getMinutes())}</p></div><div class="quadro in"><p class="rot in">Onde</p><p class="grande in">${C.LOCAL_NOME}</p><p class="in">${C.LOCAL_ENDERECO}</p></div><a class="btn in" href="${mapa}" target="_blank" rel="noopener">Saiba como chegar</a>${ok(C.AVISO_CHEGADA) ? `<p class="in">${C.AVISO_CHEGADA}</p>` : ''}`),
   pg(F.DETALHES_FOTO, `<p class="rot in">Informações</p><h2 class="in">${T.DETALHES_TITULO}</h2><div class="fio in"></div><button class="btn in" id="bDress">Dress code</button><button class="btn in" id="bPres">Sugestões de presente</button>`),
-  pg(F.FINAL_FOTO, `<h2 class="in">${T.FINAL_TITULO}</h2><p class="kicker in">${T.FINAL_FRASE}</p><button class="btn in" id="abrirRsvp">Confirmar presença</button>${ok(R.WHATSAPP) ? `<p class="in"><a href="${wa(R.WHATSAPP, 'Olá! Tenho uma dúvida.')}" target="_blank" style="color:#fff">Dúvidas? Fale pelo WhatsApp</a></p>` : ''}<button class="btn in" id="rever">Rever o convite</button>`, F.FINAL_VIDEO, 'p-final')
+  pg(F.FINAL_FOTO, `<div class="quadro in"><h2 class="in">${T.FINAL_TITULO}</h2><p class="kicker in">${T.FINAL_FRASE}</p></div><button class="btn in" id="abrirRsvp">Confirmar presença</button>${ok(R.WHATSAPP) ? `<p class="in"><a href="${wa(R.WHATSAPP, 'Olá! Tenho uma dúvida.')}" target="_blank" style="color:#fff">Dúvidas? Fale pelo WhatsApp</a></p>` : ''}<button class="btn in" id="rever">Rever o convite</button>`, F.FINAL_VIDEO, 'p-final')
 ].join('');
 
 for (let i = 0; i < C.PETALAS.QUANTIDADE; i++) {
